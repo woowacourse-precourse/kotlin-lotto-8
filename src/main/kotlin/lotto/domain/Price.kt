@@ -3,7 +3,7 @@ package lotto.domain
 import lotto.exception.ErrorMessage
 
 @JvmInline
-value class Price(private val value: Int) {
+value class Price private constructor(private val value: Int) {
     companion object {
 
         private const val THOUSAND_WON = 1_000
