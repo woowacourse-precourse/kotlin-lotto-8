@@ -1,14 +1,21 @@
 package lotto.controller
 
+import lotto.domain.lotto.LottoTicketGenerator
+import lotto.domain.Price
+import lotto.domain.RandomNumberProvider
 import lotto.view.InputView
-import lotto.view.InputView.inputReadLine
 import lotto.view.OutputView
-import lotto.view.OutputView.printPurchaseAmountPrompt
+
 
 class LottoController {
 
     fun run() {
-        printPurchaseAmountPrompt()
-        inputReadLine()
+        OutputView.printPurchaseAmountPrompt()
+        val inputPrice = InputView.inputReadLine()
+        val price = Price.parse(inputPrice)
+        val numberProvider = LottoTicketGenerator.generateTickets(price, RandomNumberProvider)
+        OutputView.printProductAmountPrompt(numberProvider)
+
     }
+
 }
