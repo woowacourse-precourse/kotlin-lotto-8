@@ -21,7 +21,7 @@ class Lotto(private val numbers: List<Int>) {
                 lottoMatchResult.isBonusMatched = true
             }
             if (numbersTestNumeric is WinnerNumber && numberSet.contains(numbersTestNumeric.asInt())) {
-                lottoMatchResult.matchWinnerNumberCount++
+                lottoMatchResult.matchCount++
             }
         }
         return lottoMatchResult

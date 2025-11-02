@@ -6,14 +6,14 @@ import lotto.view.LottoText
 
 object LottoNumberGenerator {
 
-    fun generateTickets(price: Price, numbersProvider: NumbersProvider): List<Lotto> {
+    fun generateTickets(price: Price, numbersProvider: NumbersProvider): List<List<Int>> {
         val ticketCount = price.value / LottoText.THOUSAND_WON
-        val lottoList = mutableListOf<Lotto>()
+        val lottoNumberList = mutableListOf<MutableList<Int>>()
         repeat(ticketCount) {
             val intArr = numbersProvider.generateNumber()
             intArr.sort()
-            lottoList.add(Lotto(intArr))
+            lottoNumberList.add(intArr)
         }
-        return lottoList
+        return lottoNumberList
     }
 }

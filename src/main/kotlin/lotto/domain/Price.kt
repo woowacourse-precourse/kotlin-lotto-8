@@ -1,15 +1,14 @@
 package lotto.domain
 
 import lotto.exception.ErrorMessage
+import lotto.view.LottoText.THOUSAND_WON
 
 @JvmInline
 value class Price private constructor(val value: Int) {
     companion object {
-
-        private const val THOUSAND_WON = 1_000
         fun parse(input: String): Price {
             val convertInt =
-                input.trim().toIntOrNull() ?: throw IllegalArgumentException(ErrorMessage.INVALID_PRICE_INPUT.message)
+                input.trim().toIntOrNull() ?: throw IllegalArgumentException(ErrorMessage.INVALID_NUMBER_INPUT.message)
 
             require(convertInt > 0) { ErrorMessage.PRICE_MUST_BE_POSITIVE.message }
 
