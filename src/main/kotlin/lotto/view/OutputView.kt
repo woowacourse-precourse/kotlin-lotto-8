@@ -29,9 +29,6 @@ object OutputView {
 
     private fun printRankResult(rank: Rank, result: Result): String {
         val count = result.countOf(rank)
-        return if (rank == Rank.SECOND) {
-            "5개 일치, 보너스 볼 일치 (${"%,d".format(rank.price)}원) - ${count}개"
-        }
-        return "${rank.matchCount}개 일치 (${"%,d".format(rank.price)}원) - ${count}개"
+        return "${rank.displayText} (${"%,d".format(rank.price)}원) - ${count}개"
     }
 }
