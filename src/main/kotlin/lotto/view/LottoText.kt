@@ -5,4 +5,5 @@ object LottoText {
     const val MAX = 45
     const val COUNT = 6
     const val THOUSAND_WON = 1_000
+    const val DELIMITER = ","
 }
