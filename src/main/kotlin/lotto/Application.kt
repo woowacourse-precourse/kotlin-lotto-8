@@ -1,10 +1,14 @@
 package lotto
 
 import lotto.controller.LottoController
+import lotto.view.InputView
+import lotto.view.OutputView
 
 fun main() {
-    // TODO: 프로그램
-    val lottoController = LottoController()
-    lottoController.run()
+    try {
+        LottoController(InputView, OutputView).run()
+    } catch (e: IllegalArgumentException) {
+        println(e.message)
+    }
 }
 

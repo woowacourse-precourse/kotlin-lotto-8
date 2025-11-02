@@ -1,0 +1,47 @@
+package lotto.service
+
+import lotto.domain.Price
+import lotto.domain.RandomNumberProvider
+import lotto.domain.dto.LottoResultDto
+import lotto.domain.dto.LottoTicketDto
+import lotto.domain.lotto.Lotto
+
+import lotto.domain.lotto.LottoNumberGenerator
+import lotto.domain.result.BonusNumber
+import lotto.domain.result.LottoMatchResult
+import lotto.domain.result.Numeric
+import lotto.domain.result.WinnerNumber
+import lotto.domain.result.WinnerNumbers
+
+class LottoService(private val price: Price, private val lottoNumberGenerator: LottoNumberGenerator) {
+
+    private val lottoTickets = mutableListOf<Lotto>()
+
+    private val numbers = mutableListOf<Numeric>()
+
+    fun purchaseLottoTickets(): List<LottoTicketDto> {
+        val generateTickets = lottoNumberGenerator.generateTickets(price, RandomNumberProvider)
+        generateTickets.forEach { ticketNumber -> lottoTickets.add(Lotto(ticketNumber)) }
+        return generateTickets.map { ticket -> LottoTicketDto(ticket) }
+    }
+
+
+    fun pickWinnerNumbers(input: String) {
+        val parseNumbers = WinnerNumbers.parseNumbers(input)
+        parseNumbers.value.forEach { number ->
+            numbers.add(WinnerNumber(number))
+        }
+    }
+
+    fun pickBonusNumber(input: String) {
+        val parseBounceNumber = BonusNumber.parseBonusNumber(input)
+        numbers.add(parseBounceNumber)
+    }
+
+    fun evaluateResults(): LottoResultDto {
+        val matchResults = lottoTickets.map { lotto -> lotto.evaluateMatches(numbers) }
+        val summary = LottoMatchResult(price)
+        matchResults.forEach { lottoMatchResultDto -> summary.record(lottoMatchResultDto)}
+        return summary.toResultDto()
+    }
+}
