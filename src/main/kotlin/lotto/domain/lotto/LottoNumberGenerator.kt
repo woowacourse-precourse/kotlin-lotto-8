@@ -4,7 +4,7 @@ import lotto.domain.NumbersProvider
 import lotto.domain.Price
 import lotto.view.LottoText
 
-object LottoTicketGenerator {
+object LottoNumberGenerator {
 
     fun generateTickets(price: Price, numbersProvider: NumbersProvider): List<Lotto> {
         val ticketCount = price.value / LottoText.THOUSAND_WON
