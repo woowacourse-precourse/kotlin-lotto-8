@@ -19,7 +19,7 @@ class LottoMatchingTest {
         val numbers = assertDoesNotThrow {
             listOf<Numeric>(
                 BonusNumber.parseBounceNumber("1"), BonusNumber.parseBounceNumber("2"),
-                WinnerNumber.valueOf("3")
+                WinnerNumber(3)
             )
         }
 
@@ -34,12 +34,12 @@ class LottoMatchingTest {
     fun`당첨 번호가 4개 일치하고 보너스 번호는 불일치 할떄`(){
         // given
         val numbers = listOf<Numeric>(
-            WinnerNumber.valueOf("1"),
-            WinnerNumber.valueOf("3"),
-            WinnerNumber.valueOf("39"),
-            WinnerNumber.valueOf("45"),
-            WinnerNumber.valueOf("2"),
-            WinnerNumber.valueOf("5"),
+            WinnerNumber(1),
+            WinnerNumber(3),
+            WinnerNumber(39),
+            WinnerNumber(45),
+            WinnerNumber(2),
+            WinnerNumber(5),
             BonusNumber.parseBounceNumber("8")
         )
 
@@ -47,7 +47,7 @@ class LottoMatchingTest {
         val winningTicket = lotto().evaluateMatches(numbers)
 
         // then
-        assertEquals(4, winningTicket.matchWinnerNumberCount)
+        assertEquals(4, winningTicket.matchCount)
         assertEquals(false, winningTicket.isBonusMatched)
     }
 
@@ -55,12 +55,12 @@ class LottoMatchingTest {
     fun`당첨 번호가 1개 일치하고 보너스 번호도 일치 힐떄`(){
         // given
         val numbers = listOf<Numeric>(
-            WinnerNumber.valueOf("1"),
-            WinnerNumber.valueOf("2"),
-            WinnerNumber.valueOf("5"),
-            WinnerNumber.valueOf("7"),
-            WinnerNumber.valueOf("9"),
-            WinnerNumber.valueOf("10"),
+            WinnerNumber(1),
+            WinnerNumber(2),
+            WinnerNumber(5),
+            WinnerNumber(7),
+            WinnerNumber(9),
+            WinnerNumber(10),
             BonusNumber.parseBounceNumber("45"),
         )
 
@@ -68,7 +68,7 @@ class LottoMatchingTest {
         val winningTicket = lotto().evaluateMatches(numbers)
 
         // then
-        assertEquals(1, winningTicket.matchWinnerNumberCount)
+        assertEquals(1, winningTicket.matchCount)
         assertEquals(true, winningTicket.isBonusMatched)
     }
 

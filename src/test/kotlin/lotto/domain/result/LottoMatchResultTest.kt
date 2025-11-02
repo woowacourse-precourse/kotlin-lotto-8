@@ -26,12 +26,12 @@ class LottoMatchResultTest {
 
         val lottoMatchResult = LottoMatchResult(Price.parse("8000"))
         val numbers = listOf<Numeric>(
-            WinnerNumber.valueOf("1"),
-            WinnerNumber.valueOf("2"),
-            WinnerNumber.valueOf("3"),
-            WinnerNumber.valueOf("4"),
-            WinnerNumber.valueOf("5"),
-            WinnerNumber.valueOf("6"),
+            WinnerNumber(1),
+            WinnerNumber(2),
+            WinnerNumber(3),
+            WinnerNumber(4),
+            WinnerNumber(5),
+            WinnerNumber(6),
             BonusNumber.parseBounceNumber("7")
         )
 
@@ -65,12 +65,12 @@ class LottoMatchResultTest {
 
         val lottoMatchResult = LottoMatchResult(Price.parse("8000"))
         val numbers = listOf<Numeric>(
-            WinnerNumber.valueOf("1"),
-            WinnerNumber.valueOf("2"),
-            WinnerNumber.valueOf("3"),
-            WinnerNumber.valueOf("4"),
-            WinnerNumber.valueOf("5"),
-            WinnerNumber.valueOf("6"),
+            WinnerNumber(1),
+            WinnerNumber(2),
+            WinnerNumber(3),
+            WinnerNumber(4),
+            WinnerNumber(5),
+            WinnerNumber(6),
             BonusNumber.parseBounceNumber("7")
         )
 
@@ -103,12 +103,12 @@ class LottoMatchResultTest {
 
         val lottoMatchResult = LottoMatchResult(Price.parse("8000"))
         val numbers = listOf<Numeric>(
-            WinnerNumber.valueOf("1"),
-            WinnerNumber.valueOf("2"),
-            WinnerNumber.valueOf("3"),
-            WinnerNumber.valueOf("4"),
-            WinnerNumber.valueOf("5"),
-            WinnerNumber.valueOf("6"),
+            WinnerNumber(1),
+            WinnerNumber(2),
+            WinnerNumber(3),
+            WinnerNumber(4),
+            WinnerNumber(5),
+            WinnerNumber(6),
             BonusNumber.parseBounceNumber("7")
         )
 
