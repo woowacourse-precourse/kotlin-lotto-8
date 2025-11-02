@@ -12,6 +12,9 @@ fun main() {
 
     val lottos = amount.generateLottos()
     println(lottos.joinToString("\n"))
+
+    println(REQUIRE_LOTTO_NUMBER)
+    val lottoNumbers = getLotto()
 }
 
 private fun getPrice(): Int = try {
@@ -24,6 +27,18 @@ private fun getPrice(): Int = try {
 } catch (_: IllegalArgumentException) {
     Error.WRONG_PRICE.print()
     getPrice()
+}
+
+private fun getLotto(): List<Int> = try {
+    val lotto = InputUtil.readLotto()
+    ValidateUtil.validateLottoNumber(lotto)
+    lotto
+} catch (_: IllegalArgumentException) {
+    Error.WRONG_LOTTO_NUMBER.print()
+    getLotto()
+} catch (_: NumberFormatException) {
+    Error.WRONG_LOTTO_NUMBER.print()
+    getLotto()
 }
 
 private fun Int.getLottoAmount() = this / 1000
