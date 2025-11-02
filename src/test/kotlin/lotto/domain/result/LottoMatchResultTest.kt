@@ -32,7 +32,7 @@ class LottoMatchResultTest {
             WinnerNumber(4),
             WinnerNumber(5),
             WinnerNumber(6),
-            BonusNumber.parseBounceNumber("7")
+            BonusNumber.parseBonusNumber("7")
         )
 
         for (lotto in lottos) {
@@ -71,7 +71,7 @@ class LottoMatchResultTest {
             WinnerNumber(4),
             WinnerNumber(5),
             WinnerNumber(6),
-            BonusNumber.parseBounceNumber("7")
+            BonusNumber.parseBonusNumber("7")
         )
 
         for (lotto in lottos) {
@@ -109,7 +109,7 @@ class LottoMatchResultTest {
             WinnerNumber(4),
             WinnerNumber(5),
             WinnerNumber(6),
-            BonusNumber.parseBounceNumber("7")
+            BonusNumber.parseBonusNumber("7")
         )
 
         for (lotto in lottos) {

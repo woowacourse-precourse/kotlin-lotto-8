@@ -12,7 +12,7 @@ class BonusNumberTest {
     @ValueSource(strings = ["1", "7", "45", "12"])
     @DisplayName("보너스 번호가 정상일 때")
     fun `보너스 번호가 정상일 떄`(input: String) {
-        val bn = BonusNumber.parseBounceNumber(input)
+        val bn = BonusNumber.parseBonusNumber(input)
         val n = bn.asInt()
         Assertions.assertTrue(n in 1..45)
     }
@@ -22,7 +22,7 @@ class BonusNumberTest {
     @DisplayName("보너스 번호가 범위 밖일 때")
     fun `보너스 번호가 범위 밖일 때`(input: String) {
         val ex = Assertions.assertThrows(IllegalArgumentException::class.java) {
-            BonusNumber.parseBounceNumber(input)
+            BonusNumber.parseBonusNumber(input)
         }
         Assertions.assertEquals(
             ErrorMessage.LOTTO_NUMBER_MUST_BE_IN_RANGE_1_TO_45.message,
@@ -35,7 +35,7 @@ class BonusNumberTest {
     @DisplayName("보너스 번호가 숫자가 아닐 때")
     fun `보너스 번호가 숫자가 아닐 때`(input: String) {
         val ex = Assertions.assertThrows(IllegalArgumentException::class.java) {
-            BonusNumber.parseBounceNumber(input)
+            BonusNumber.parseBonusNumber(input)
         }
         Assertions.assertEquals(ErrorMessage.INVALID_NUMBER_INPUT.message, ex.message)
     }

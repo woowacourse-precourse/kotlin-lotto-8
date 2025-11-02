@@ -18,7 +18,7 @@ class LottoMatchingTest {
         // given
         val numbers = assertDoesNotThrow {
             listOf<Numeric>(
-                BonusNumber.parseBounceNumber("1"), BonusNumber.parseBounceNumber("2"),
+                BonusNumber.parseBonusNumber("1"), BonusNumber.parseBonusNumber("2"),
                 WinnerNumber(3)
             )
         }
@@ -40,7 +40,7 @@ class LottoMatchingTest {
             WinnerNumber(45),
             WinnerNumber(2),
             WinnerNumber(5),
-            BonusNumber.parseBounceNumber("8")
+            BonusNumber.parseBonusNumber("8")
         )
 
         // when
@@ -61,7 +61,7 @@ class LottoMatchingTest {
             WinnerNumber(7),
             WinnerNumber(9),
             WinnerNumber(10),
-            BonusNumber.parseBounceNumber("45"),
+            BonusNumber.parseBonusNumber("45"),
         )
 
         // when
