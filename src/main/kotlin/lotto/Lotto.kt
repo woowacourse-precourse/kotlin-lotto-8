@@ -1,9 +1,32 @@
 package lotto
 
 class Lotto(private val numbers: List<Int>) {
-    init {
-        require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
+    companion object {
+        const val PRICE = 1000
+        const val MIN_NUMBER = 1
+        const val MAX_NUMBER = 45
+        const val NUMBER_COUNT = 6
     }
 
-    // TODO: 추가 기능 구현
+    init {
+        checkCount()
+        checkDuplicate()
+        checkRange()
+    }
+
+    override fun toString(): String = numbers.sorted().toString()
+
+    fun getNumbers(): List<Int> = numbers
+
+    private fun checkCount() {
+        require(numbers.size == NUMBER_COUNT) { ExceptionMessage.NOT_VALID_LOTTO_NUMBERS }
+    }
+
+    private fun checkDuplicate() {
+        require(numbers.distinct().size == NUMBER_COUNT) { ExceptionMessage.DUPLICATE_WIN_NUMBER }
+    }
+
+    private fun checkRange() {
+        require(numbers.all { it in MIN_NUMBER..MAX_NUMBER }) { ExceptionMessage.NOT_IN_RANGE }
+    }
 }
