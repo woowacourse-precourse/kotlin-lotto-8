@@ -31,8 +31,7 @@ object OutputView {
         val count = result.countOf(rank)
         return if (rank == Rank.SECOND) {
             "5개 일치, 보너스 볼 일치 (${"%,d".format(rank.price)}원) - ${count}개"
-        } else {
-            "${rank.matchCount}개 일치 (${"%,d".format(rank.price)}원) - ${count}개"
         }
+        return "${rank.matchCount}개 일치 (${"%,d".format(rank.price)}원) - ${count}개"
     }
 }
