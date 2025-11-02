@@ -18,6 +18,9 @@ fun main() {
 
     println(REQUIRE_BONUS_NUMBER)
     val bonus = getBonus()
+
+    val lotto = Lotto(lottoNumbers)
+    lotto.printResult(lottos, bonus, price)
 }
 
 private fun getPrice(): Int = try {
