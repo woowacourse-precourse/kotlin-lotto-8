@@ -5,20 +5,17 @@ import org.junit.jupiter.api.Test
 import org.assertj.core.api.Assertions.assertThat
 import lotto.domain.LottoRank
 import lotto.domain.PurchaseAmount
+import lotto.util.TestConstants
 
 class LottoServiceTest {
     @Test
     fun `로또 진행 과정을 테스트한다`() {
+
         // given
         val fakeLottoGenerator = FakeLottoNumberGenerator(LOTTO_NUMBER)
         val lottoService = LottoService(fakeLottoGenerator)
-        val purchaseAmount = PurchaseAmount(6000)
+        val purchaseAmount = PurchaseAmount(TestConstants.TEST_PURCHASE_AMOUNT)
 
-        // when
-        val generatedLottos = lottoService.generateLottos(purchaseAmount)
-        val result = lottoService.play(generatedLottos, purchaseAmount, listOf(1, 2, 3, 4, 5, 6), 7)
-
-        // then
         val expectedRankCount = mapOf(
             LottoRank.FIRST to 1,
             LottoRank.SECOND to 1,
@@ -31,6 +28,16 @@ class LottoServiceTest {
                 LottoRank.FIFTH.prizeAmount
 
         val expectedProfitRate = (expectedPrize.toDouble() / purchaseAmount.value) * 100
+
+        // when
+        val generatedLottos = lottoService.generateLottos(purchaseAmount)
+        val result = lottoService.play(
+            generatedLottos, purchaseAmount,
+            TestConstants.TEST_WINNING_NUMBERS,
+            TestConstants.TEST_BONUS_NUMBER
+        )
+
+        // then
         assertThat(result.rankCount).isEqualTo(expectedRankCount)
         assertThat(result.purchaseAmount).isEqualTo(purchaseAmount.value)
         assertThat(result.totalPrize).isEqualTo(expectedPrize)

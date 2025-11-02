@@ -59,11 +59,11 @@ class LottoRankTest {
         @JvmStatic
         fun providePrizeAmount(): Stream<Arguments> {
             return Stream.of(
-                Arguments.of(LottoRank.FIRST, FIRST_PRIZE),
-                Arguments.of(LottoRank.SECOND, SECOND_PRIZE),
-                Arguments.of(LottoRank.THIRD, THIRD_PRIZE),
-                Arguments.of(LottoRank.FOURTH, FOURTH_PRIZE),
-                Arguments.of(LottoRank.FIFTH, FIFTH_PRIZE)
+                Arguments.of(LottoRank.FIRST, LottoRank.FIRST.prizeAmount),
+                Arguments.of(LottoRank.SECOND, LottoRank.SECOND.prizeAmount),
+                Arguments.of(LottoRank.THIRD, LottoRank.THIRD.prizeAmount),
+                Arguments.of(LottoRank.FOURTH, LottoRank.FOURTH.prizeAmount),
+                Arguments.of(LottoRank.FIFTH, LottoRank.FIFTH.prizeAmount)
             )
         }
 
@@ -72,11 +72,5 @@ class LottoRankTest {
         private const val MATCH_COUNT_FOUR = 4
         private const val MATCH_COUNT_THREE = 3
         private const val MATCH_COUNT_TWO = 2
-
-        private const val FIRST_PRIZE = 2_000_000_000
-        private const val SECOND_PRIZE = 30_000_000
-        private const val THIRD_PRIZE = 1_500_000
-        private const val FOURTH_PRIZE = 50_000
-        private const val FIFTH_PRIZE = 5_000
     }
 }

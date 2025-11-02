@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test
 import org.assertj.core.api.Assertions.assertThat
 import lotto.validator.InputValidator
 import lotto.util.Parser
+import lotto.util.TestConstants
 
 class InputServiceTest {
     @Test
@@ -13,7 +14,9 @@ class InputServiceTest {
         // given
         val fakeInputPort = FakeInputPort(
             listOf(
-                "8000", "1,2,3,4,5,6", "7"
+                TestConstants.TEST_PURCHASE_AMOUNT_STRING,
+                TestConstants.TEST_WINNING_NUMBER_STRING,
+                TestConstants.TEST_BONUS_NUMBER_STRING
             )
         )
         val inputValidator = InputValidator()
@@ -26,8 +29,8 @@ class InputServiceTest {
         val parseBonus = inputService.getBonusNumber(parseWinning)
 
         // then
-        assertThat(parseAmount.value).isEqualTo(8000L)
-        assertThat(parseWinning).containsExactly(1,2,3,4,5,6)
-        assertThat(parseBonus).isEqualTo(7)
+        assertThat(parseAmount.value).isEqualTo(TestConstants.TEST_PURCHASE_AMOUNT)
+        assertThat(parseWinning).containsExactlyElementsOf(TestConstants.TEST_WINNING_NUMBERS)
+        assertThat(parseBonus).isEqualTo(TestConstants.TEST_BONUS_NUMBER)
     }
 }

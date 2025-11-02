@@ -6,6 +6,7 @@ import lotto.util.FakeInputPort
 import lotto.util.FakeLottoNumberGenerator
 import lotto.util.FakeOutputPort
 import lotto.util.Parser
+import lotto.util.TestConstants
 import lotto.validator.InputValidator
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -14,20 +15,18 @@ class LottoControllerTest {
 
     @Test
     fun `로또 게임 전체 실행 테스트`() {
+
         // given
-        val purchaseAmount = "8000"
-        val winningNumbers = "1,2,3,4,5,6"
-        val bonusNumber = "7"
         val fakeInputPort = FakeInputPort(
-            mutableListOf(
-                purchaseAmount,
-                winningNumbers,
-                bonusNumber
+            listOf(
+                TestConstants.TEST_PURCHASE_AMOUNT_STRING,
+                TestConstants.TEST_WINNING_NUMBER_STRING,
+                TestConstants.TEST_BONUS_NUMBER_STRING
             )
         )
         val fakeOutputPort = FakeOutputPort()
         val fakeLottoNumberGenerator = FakeLottoNumberGenerator(
-            (1..8).map { listOf(1, 2, 3, 10, 11, 12) }
+            (START..END).map { TEST_FAKE_LOTTO }
         )
 
         val inputService = InputService(fakeInputPort, InputValidator(), Parser())
@@ -37,9 +36,7 @@ class LottoControllerTest {
         val expectedOutput = listOf(
             "구입금액을 입력해 주세요.",
             "",
-            "8개를 구매했습니다.",
-            "[1, 2, 3, 10, 11, 12]",
-            "[1, 2, 3, 10, 11, 12]",
+            "6개를 구매했습니다.",
             "[1, 2, 3, 10, 11, 12]",
             "[1, 2, 3, 10, 11, 12]",
             "[1, 2, 3, 10, 11, 12]",
@@ -53,7 +50,7 @@ class LottoControllerTest {
             "",
             "당첨 통계",
             "---",
-            "3개 일치 (5,000원) - 8개",
+            "3개 일치 (5,000원) - 6개",
             "4개 일치 (50,000원) - 0개",
             "5개 일치 (1,500,000원) - 0개",
             "5개 일치, 보너스 볼 일치 (30,000,000원) - 0개",
@@ -68,5 +65,11 @@ class LottoControllerTest {
         // then
         val actualOutput = fakeOutputPort.getOutput().trim()
         assertThat(actualOutput).isEqualTo(expectedOutput)
+    }
+
+    private companion object {
+        private val TEST_FAKE_LOTTO = listOf(1, 2, 3, 10, 11, 12)
+        private const val START = 1
+        private const val END = 6
     }
 }

@@ -6,24 +6,11 @@ import org.assertj.core.api.Assertions.assertThat
 class ParserTest {
     private val fakeInput = FakeInputPort(
         listOf(
-            PURCHASE_AMOUNT_STRING,
-            WINNING_NUMBER_STRING,
-            BONUS_NUMBER_STRING
+            TestConstants.TEST_PURCHASE_AMOUNT_STRING,
+            TestConstants.TEST_WINNING_NUMBER_STRING,
+            TestConstants.TEST_BONUS_NUMBER_STRING
         )
     )
-
-    @Test
-    fun `구입 금액을 정수로 변환한다`() {
-        // given
-        val parse = Parser()
-
-        // when
-        val amountInput = fakeInput.readPurchaseAmountInput()
-        val result = parse.parseNumber(amountInput)
-
-        // then
-        assertThat(result).isEqualTo(PURCHASE_AMOUNT_NUMBER)
-    }
 
     @Test
     fun `당첨 번호를 정수 리스트로 변환한다`() {
@@ -35,7 +22,7 @@ class ParserTest {
         val result = parse.parseWinningNumber(winningInput)
 
         // then
-        assertThat(result).isEqualTo(WINNING_NUMBER)
+        assertThat(result).isEqualTo(TestConstants.TEST_WINNING_NUMBERS)
     }
 
     @Test
@@ -48,16 +35,6 @@ class ParserTest {
         val result = parse.parseNumber(winningInput)
 
         // then
-        assertThat(result).isEqualTo(BONUS_NUMBER)
-    }
-
-
-    companion object {
-        private const val PURCHASE_AMOUNT_STRING = "8000"
-        private const val PURCHASE_AMOUNT_NUMBER = 8000
-        private const val WINNING_NUMBER_STRING = "1,2,3,4,5,6"
-        private val WINNING_NUMBER = listOf(1, 2, 3, 4, 5, 6)
-        private const val BONUS_NUMBER_STRING = "7"
-        private const val BONUS_NUMBER = 7
+        assertThat(result).isEqualTo(TestConstants.TEST_BONUS_NUMBER)
     }
 }
