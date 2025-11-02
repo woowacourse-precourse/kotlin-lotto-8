@@ -15,6 +15,9 @@ fun main() {
 
     println(REQUIRE_LOTTO_NUMBER)
     val lottoNumbers = getLotto()
+
+    println(REQUIRE_BONUS_NUMBER)
+    val bonus = getBonus()
 }
 
 private fun getPrice(): Int = try {
@@ -39,6 +42,13 @@ private fun getLotto(): List<Int> = try {
 } catch (_: NumberFormatException) {
     Error.WRONG_LOTTO_NUMBER.print()
     getLotto()
+}
+
+private fun getBonus(): Int = try {
+    InputUtil.readBonus()
+} catch (_: NumberFormatException) {
+    Error.WRONG_BONUS_NUMBER.print()
+    getBonus()
 }
 
 private fun Int.getLottoAmount() = this / 1000
