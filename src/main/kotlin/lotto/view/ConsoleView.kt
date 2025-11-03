@@ -33,7 +33,9 @@ class ConsoleView() : View {
         println(STATISTICS_DIVIDER)
 
         rows.forEach { row ->
-            println(FORMAT_STATISTICS_ROW.format(row.description, row.formattedPrize, row.count))
+            val formattedPrize = FORMAT_CURRENCY.format(row.prize)
+
+            println(FORMAT_STATISTICS_ROW.format(row.description, formattedPrize, row.count))
         }
     }
 
@@ -52,6 +54,7 @@ class ConsoleView() : View {
         private const val STATISTICS_HEADER = "\n당첨 통계"
         private const val STATISTICS_DIVIDER = "---"
         private const val FORMAT_RETURN_RATE = "총 수익률은 %.1f%%입니다."
+        private const val FORMAT_CURRENCY = "%,d"
         private const val FORMAT_STATISTICS_ROW = "%s (%s원) - %d개"
     }
 }
