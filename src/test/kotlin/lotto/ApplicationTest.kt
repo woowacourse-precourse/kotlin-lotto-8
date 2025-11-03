@@ -3,12 +3,13 @@ package lotto
 import camp.nextstep.edu.missionutils.test.Assertions.assertRandomUniqueNumbersInRangeTest
 import camp.nextstep.edu.missionutils.test.Assertions.assertSimpleTest
 import camp.nextstep.edu.missionutils.test.NsTest
+import lotto.constant.message.ErrorMessage
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
 class ApplicationTest : NsTest() {
     @Test
-    fun `기능 테스트`() {
+    fun `정상적인 값을 입력하면 프로그램이 정상 작동한다`() {
         assertRandomUniqueNumbersInRangeTest(
             {
                 run("8000", "1,2,3,4,5,6", "7")
@@ -42,18 +43,30 @@ class ApplicationTest : NsTest() {
     }
 
     @Test
-    fun `예외 테스트`() {
+    fun `구입 금액에 문자가 포함되면 INVALID_AMOUNT_FORMAT 메시지를 출력한다`() {
         assertSimpleTest {
             runException("1000j")
-            assertThat(output()).contains(ERROR_MESSAGE)
+            assertThat(output()).contains(ErrorMessage.INVALID_AMOUNT_FORMAT.toString())
+        }
+    }
+
+    @Test
+    fun `당첨 번호에 빈 값이 포함되면 INVALID_WINNING_NUMBERS_FORMAT 메시지를 출력한다`() {
+        assertSimpleTest {
+            runException("1000", "1,3,,4,5,6")
+            assertThat(output()).contains(ErrorMessage.INVALID_WINNING_NUMBERS_FORMAT.toString())
+        }
+    }
+
+    @Test
+    fun `당첨 번호에 포함된 번호가 보너스 번호로 입력되면 INVALID_BONUS_NUMBER_DUPLICATE 메시지를 출력한다`() {
+        assertSimpleTest {
+            runException("1000", "1,2,3,4,5,6", "5")
+            assertThat(output()).contains(ErrorMessage.INVALID_BONUS_NUMBER_DUPLICATE.toString())
         }
     }
 
     override fun runMain() {
         main()
-    }
-
-    companion object {
-        private const val ERROR_MESSAGE: String = "[ERROR]"
     }
 }
