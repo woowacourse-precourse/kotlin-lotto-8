@@ -25,15 +25,17 @@ class LottoMatchResultTest {
         )
 
         val lottoMatchResult = LottoMatchResult(Price.parse("8000"))
-        val numbers = listOf<Numeric>(
-            WinnerNumber(1),
-            WinnerNumber(2),
-            WinnerNumber(3),
-            WinnerNumber(4),
-            WinnerNumber(5),
-            WinnerNumber(6),
-            BonusNumber.parseBonusNumber("7")
-        )
+
+        val numbers = LottoDraw()
+
+        numbers.addWinningNumber(WinnerNumber(1))
+        numbers.addWinningNumber(WinnerNumber(2))
+        numbers.addWinningNumber(WinnerNumber(3))
+        numbers.addWinningNumber(WinnerNumber(4))
+        numbers.addWinningNumber(WinnerNumber(5))
+        numbers.addWinningNumber(WinnerNumber(6))
+        numbers.addBonusNumber(BonusNumber.parseBonusNumber("7"))
+
 
         for (lotto in lottos) {
             val lottoMatchResultDto = lotto.evaluateMatches(numbers)
@@ -64,15 +66,16 @@ class LottoMatchResultTest {
         )
 
         val lottoMatchResult = LottoMatchResult(Price.parse("8000"))
-        val numbers = listOf<Numeric>(
-            WinnerNumber(1),
-            WinnerNumber(2),
-            WinnerNumber(3),
-            WinnerNumber(4),
-            WinnerNumber(5),
-            WinnerNumber(6),
-            BonusNumber.parseBonusNumber("7")
-        )
+        val numbers = LottoDraw()
+
+        numbers.addWinningNumber(WinnerNumber(1))
+        numbers.addWinningNumber(WinnerNumber(2))
+        numbers.addWinningNumber(WinnerNumber(3))
+        numbers.addWinningNumber(WinnerNumber(4))
+        numbers.addWinningNumber(WinnerNumber(5))
+        numbers.addWinningNumber(WinnerNumber(6))
+        numbers.addBonusNumber(BonusNumber.parseBonusNumber("7"))
+
 
         for (lotto in lottos) {
             val lottoMatchResultDto = lotto.evaluateMatches(numbers)
@@ -102,15 +105,15 @@ class LottoMatchResultTest {
         )
 
         val lottoMatchResult = LottoMatchResult(Price.parse("8000"))
-        val numbers = listOf<Numeric>(
-            WinnerNumber(1),
-            WinnerNumber(2),
-            WinnerNumber(3),
-            WinnerNumber(4),
-            WinnerNumber(5),
-            WinnerNumber(6),
-            BonusNumber.parseBonusNumber("7")
-        )
+        val numbers = LottoDraw()
+
+        numbers.addWinningNumber(WinnerNumber(1))
+        numbers.addWinningNumber(WinnerNumber(2))
+        numbers.addWinningNumber(WinnerNumber(3))
+        numbers.addWinningNumber(WinnerNumber(4))
+        numbers.addWinningNumber(WinnerNumber(5))
+        numbers.addWinningNumber(WinnerNumber(6))
+        numbers.addBonusNumber(BonusNumber.parseBonusNumber("7"))
 
         for (lotto in lottos) {
             val lottoMatchResultDto = lotto.evaluateMatches(numbers)

@@ -33,15 +33,15 @@ class LottoMatchingTest {
     @Test
     fun`당첨 번호가 4개 일치하고 보너스 번호는 불일치 할떄`(){
         // given
-        val numbers = listOf<Numeric>(
-            WinnerNumber(1),
-            WinnerNumber(3),
-            WinnerNumber(39),
-            WinnerNumber(45),
-            WinnerNumber(2),
-            WinnerNumber(5),
-            BonusNumber.parseBonusNumber("8")
-        )
+        val numbers = LottoDraw()
+        numbers.addWinningNumber(WinnerNumber(1))
+        numbers.addWinningNumber(WinnerNumber(3))
+        numbers.addWinningNumber(WinnerNumber(39))
+        numbers.addWinningNumber(WinnerNumber(45))
+        numbers.addWinningNumber(WinnerNumber(2))
+        numbers.addWinningNumber(WinnerNumber(5))
+        numbers.addBonusNumber(BonusNumber.parseBonusNumber("8"))
+
 
         // when
         val winningTicket = lotto().evaluateMatches(numbers)
@@ -54,15 +54,14 @@ class LottoMatchingTest {
     @Test
     fun`당첨 번호가 1개 일치하고 보너스 번호도 일치 힐떄`(){
         // given
-        val numbers = listOf<Numeric>(
-            WinnerNumber(1),
-            WinnerNumber(2),
-            WinnerNumber(5),
-            WinnerNumber(7),
-            WinnerNumber(9),
-            WinnerNumber(10),
-            BonusNumber.parseBonusNumber("45"),
-        )
+        val numbers = LottoDraw()
+        numbers.addWinningNumber(WinnerNumber(1))
+        numbers.addWinningNumber(WinnerNumber(2))
+        numbers.addWinningNumber(WinnerNumber(5))
+        numbers.addWinningNumber(WinnerNumber(7))
+        numbers.addWinningNumber(WinnerNumber(9))
+        numbers.addWinningNumber(WinnerNumber(10))
+        numbers.addBonusNumber(BonusNumber.parseBonusNumber("45"))
 
         // when
         val winningTicket = lotto().evaluateMatches(numbers)

@@ -2,7 +2,7 @@ package lotto.domain.lotto
 
 import lotto.domain.dto.LottoMatchResultDto
 import lotto.domain.result.BonusNumber
-import lotto.domain.result.Numeric
+import lotto.domain.result.LottoDraw
 import lotto.domain.result.WinnerNumber
 
 class Lotto(private val numbers: List<Int>) {
@@ -12,7 +12,7 @@ class Lotto(private val numbers: List<Int>) {
         require(set.size == 6) { "[ERROR] 로또 번호는 중복될수 없습니다." }
     }
 
-    fun evaluateMatches(numeric: List<Numeric>): LottoMatchResultDto {
+    fun evaluateMatches(numeric: LottoDraw): LottoMatchResultDto {
 
         val lottoMatchResult = LottoMatchResultDto()
         val numberSet = numbers.toSet()

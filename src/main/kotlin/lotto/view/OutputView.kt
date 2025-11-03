@@ -2,7 +2,6 @@ package lotto.view
 
 import lotto.domain.dto.LottoResultDto
 import lotto.domain.dto.LottoTicketDto
-import lotto.domain.lotto.LottoTickets
 import lotto.view.UiText.PROMPT_BONUS_NUMBER
 import lotto.view.UiText.PROMPT_PURCHASE_AMOUNT
 import lotto.view.UiText.PROMPT_WINNING_NUMBERS
