@@ -10,7 +10,7 @@ class Lotto(private val numbers: List<Int>) {
     init {
         require(numbers.size == 6) { ErrorMessage.TICKET_NUMBERS_MUST_BE_6.message }
         val set = numbers.toSet()
-        require(set.size == 6) { ErrorMessage.TICKET_NUMBERS_MUST_BE_6 }
+        require(set.size == 6) { ErrorMessage.TICKET_NUMBERS_MUST_BE_UNIQUE.message }
     }
 
     fun evaluateMatches(numeric: LottoDraw): LottoMatchResultDto {
