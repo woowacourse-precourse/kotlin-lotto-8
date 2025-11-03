@@ -1,7 +1,6 @@
 package lotto.port
 
-import lotto.domain.Lotto
-import lotto.domain.LottoRank
+import lotto.model.Lotto
 
 interface OutputPort {
     fun printMessage(message: String)

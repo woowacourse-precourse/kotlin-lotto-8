@@ -1,9 +1,7 @@
 package lotto.view
 
-import lotto.domain.Lotto
+import lotto.model.Lotto
 import lotto.port.OutputPort
-
-private const val STATISTICS_MESSAGE = "\n당첨 통계"
 
 object OutputView : OutputPort {
 
@@ -12,7 +10,7 @@ object OutputView : OutputPort {
     }
 
     override fun printPurchaseQuantity(count: Int) {
-        println("${count}개를 구매했습니다.")
+        println(OutputMessage.PURCHASE_QUANTITY.format(count))
     }
 
     override fun printLottoNumbers(lottos: List<Lotto>) {
@@ -23,11 +21,11 @@ object OutputView : OutputPort {
 
     override fun printRank(rankStatistics: List<Pair<String, Int>>) {
         rankStatistics.forEach { (description, count) ->
-            println("$description - ${count}개")
+            println(OutputMessage.RANK.format(description, count))
         }
     }
 
     override fun printProfitRate(profitRate: Double) {
-        println("총 수익률은 ${profitRate}%입니다.")
+        println(OutputMessage.PROFIT_RATE.format(profitRate))
     }
 }
