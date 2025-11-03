@@ -6,4 +6,9 @@ class LottoResult(val rankCounts: Map<LottoRank, Int>) {
             rank.winningMoney * count
         }
     }
+
+    fun calculateProfitRate(purchaseAmount: Int): Double {
+        val totalWinningMoney = getTotalWinningMoney()
+        return (totalWinningMoney.toDouble() / purchaseAmount) * 100
+    }
 }

@@ -22,7 +22,8 @@ class LottoGame {
         getBonusNumber(winningNumbers)
         calculateResults()
         OutputView.printWinningResult(lottoViewModel.lottoResult)
-        // TODO: 다음 기능 구현
+        val profitRate = lottoViewModel.lottoResult.calculateProfitRate(lottoViewModel.purchaseAmount)
+        OutputView.printProfitRate(profitRate)
     }
 
     private fun getPurchaseAmount() {

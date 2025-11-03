@@ -30,4 +30,8 @@ object OutputView {
             println(message)
         }
     }
+
+    fun printProfitRate(profitRate: Double) {
+        println("총 수익률은 %.1f%%입니다.".format(profitRate))
+    }
 }
