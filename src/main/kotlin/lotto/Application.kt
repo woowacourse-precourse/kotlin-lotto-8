@@ -3,6 +3,7 @@ package lotto
 import camp.nextstep.edu.missionutils.Console
 import camp.nextstep.edu.missionutils.Randoms
 import kotlin.math.round
+import java.text.DecimalFormat
 
 private const val LOTTO_PRICE_UNIT = 1000
 
@@ -21,6 +22,38 @@ fun main() {
 
     val profitRate = calculateProfitRate(statistics, purchaseAmount)
 
+    printFinalResults(statistics, profitRate)
+
+}
+
+private fun printFinalResults(statistics: Map<Rank, Int>, profitRate: Double) {
+    println("\n당첨 통계")
+    println("---")
+
+    val ranksToPrint = Rank.values()
+        .filter { it != Rank.MISS }
+        .sortedBy { it.prizeMoney }
+
+    for (rank in ranksToPrint) {
+        val count = statistics.getOrDefault(rank, 0)
+        println(formatRankMessage(rank, count))
+    }
+
+    val formatter = DecimalFormat("#,##0.0")
+    println("총 수익률은 ${formatter.format(profitRate)}%입니다.")
+}
+
+private fun formatRankMessage(rank: Rank, count: Int): String {
+    val prizeFormatter = DecimalFormat("#,###")
+    val prizeMoney = prizeFormatter.format(rank.prizeMoney)
+
+    val matchMessage = when (rank) {
+        Rank.SECOND -> "5개 일치, 보너스 볼 일치"
+        Rank.THIRD -> "5개 일치"
+        else -> "${rank.matchCount}개 일치"
+    }
+
+    return "$matchMessage (${prizeMoney}원) - ${count}개"
 }
 
 internal fun calculateProfitRate(statistics: Map<Rank, Int>, purchaseAmount: Int): Double {

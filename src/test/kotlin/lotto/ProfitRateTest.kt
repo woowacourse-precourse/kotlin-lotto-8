@@ -62,7 +62,7 @@ class ProfitRateTest {
 
             val stats_51_5 = mapOf(Rank.FIFTH to 1)
             assertThat(calculateProfitRate(stats_51_5, 9700)).isEqualTo(51.5)
-            
+
             val stats_16_7 = mapOf(Rank.FIFTH to 1)
             assertThat(calculateProfitRate(stats_16_7, 30000)).isEqualTo(16.7)
         }
