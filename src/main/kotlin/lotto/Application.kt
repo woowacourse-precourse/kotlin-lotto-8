@@ -1,12 +1,30 @@
 package lotto
 
 import camp.nextstep.edu.missionutils.Console
+import camp.nextstep.edu.missionutils.Randoms
 
 private const val LOTTO_PRICE_UNIT = 1000
 
 fun main() {
     val purchaseAmount = readPurchaseAmount()
+    val lottos = generateLottos(purchaseAmount)
 
+}
+
+internal fun generateLottos(purchaseAmount: Int): List<Lotto> {
+    val lottoCount = purchaseAmount / LOTTO_PRICE_UNIT
+
+    val lottos = mutableListOf<Lotto>()
+    repeat(lottoCount) {
+        lottos.add(createSingleLotto())
+    }
+
+    return lottos
+}
+
+private fun createSingleLotto(): Lotto {
+    val numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6)
+    return Lotto(numbers)
 }
 
 private fun readPurchaseAmount(): Int {
