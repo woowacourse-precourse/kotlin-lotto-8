@@ -19,8 +19,8 @@ class InputServiceTest {
                 TestConstants.TEST_BONUS_NUMBER_STRING
             )
         )
-        val inputValidator = InputValidator()
         val parser = Parser()
+        val inputValidator = InputValidator(parser)
         val inputService = InputService(fakeInputPort, inputValidator, parser)
 
         // when

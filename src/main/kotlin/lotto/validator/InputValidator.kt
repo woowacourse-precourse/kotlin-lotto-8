@@ -1,6 +1,9 @@
 package lotto.validator
 
-class InputValidator {
+import lotto.util.Parser
+
+class InputValidator(private val parser: Parser) {
+
     fun validatePurchaseAmount(input: String) {
         CommonInputValidator.validateNotEmpty(input)
         CommonInputValidator.validateNumber(input)
@@ -9,24 +12,28 @@ class InputValidator {
     }
 
     fun validateWinningNumbers(input: String) {
+        val numbers = parser.parseWinningNumber(input)
+
         CommonInputValidator.validateNotEmpty(input)
-        CommonInputValidator.validateNumberRange(input)
         validateNumberListFormat(input)
-        validateDuplicationWithWinning(input)
+        validateWinningNumbersSize(numbers)
+        CommonInputValidator.validateNumbersRange(numbers)
+        validateLottoNumbersDuplication(numbers)
     }
 
     fun validateBonusNumber(input: String, winningNumbers: List<Int>) {
+        val bonusNumber = parser.parseNumber(input)
+
         CommonInputValidator.validateNotEmpty(input)
         CommonInputValidator.validateNumber(input)
-        CommonInputValidator.validateNumberRange(input)
-        validateDuplicationBonusNumber(input, winningNumbers)
+        CommonInputValidator.validateNumbersRange(listOf(bonusNumber))
+        validateDuplicationBonusNumber(bonusNumber, winningNumbers)
     }
 
     private fun validateDuplicationBonusNumber(
-        input: String, winningNumber: List<Int>
+        bonusNumber: Int, winningNumbers: List<Int>
     ) {
-        val number = input.toInt()
-        require(number !in winningNumber) { "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다." }
+        require(bonusNumber !in winningNumbers) { "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다." }
     }
 
     private fun validatePositiveNumber(input: String) {
@@ -35,16 +42,17 @@ class InputValidator {
     }
 
     private fun validateNumberListFormat(input: String) {
-        require(input.matches(Regex("^\\d+(,\\d+)*$"))) {
+        require(input.matches(Regex("^ *\\d+ *(?:, *\\d+ *)*$"))) {
             "[ERROR] 입력 형식이 잘못되었습니다."
         }
     }
 
-    private fun validateDuplicationWithWinning(input: String) {
-        val number = input.split(",").map { it.toInt() }
-        val distinctNumber = number.distinct()
+    private fun validateWinningNumbersSize(numbers: List<Int>) {
+        require(numbers.size == 6) { "[ERROR] 당첨 번호는 6개여야 합니다." }
+    }
 
-        require(distinctNumber.size == 6) { "[ERROR] 당첨 번호는 중복 될 수 없습니다." }
+    private fun validateLottoNumbersDuplication(numbers: List<Int>) {
+        require(numbers.distinct().size == numbers.size) { "[ERROR] 로또 번호는 중복될 수 없습니다." }
     }
 
     private fun validatePurchaseAmountUnit(input: String) {

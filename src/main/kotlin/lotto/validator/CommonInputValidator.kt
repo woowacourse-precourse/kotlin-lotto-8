@@ -9,10 +9,7 @@ object CommonInputValidator {
         require(input.toIntOrNull() != null) { "[ERROR] 숫자만 입력되어야 합니다." }
     }
 
-    fun validateNumberRange(input: String) {
-        val number = input.split(",")
-        val result = number.map { it.toInt() }
-        // TODO 파싱?인가?
-        require(result.all { it in 1..45 }) { "[ERROR] 숫자는 1~45 범위 안에 있어야 합니다." }
+    fun validateNumbersRange(numbers: List<Int>) {
+        require(numbers.all { it in 1..45 }) { "[ERROR] 로또 번호는 1~45 범위 안에 있어야 합니다." }
     }
 }
