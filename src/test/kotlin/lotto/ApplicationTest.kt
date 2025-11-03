@@ -54,6 +54,6 @@ class ApplicationTest : NsTest() {
     }
 
     companion object {
-        private const val ERROR_MESSAGE: String = "[ERROR]"
+        private const val ERROR_MESSAGE: String = "[ERROR] 구입 금액은 1,000원 단위의 숫자여야 합니다."
     }
 }
