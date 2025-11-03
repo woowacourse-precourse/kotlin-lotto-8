@@ -1,6 +1,7 @@
 package lotto.viewmodel
 
 import lotto.domain.Lotto
+import lotto.domain.LottoResult
 import lotto.domain.WinningLotto
 
 class LottoViewModel {
@@ -13,6 +14,9 @@ class LottoViewModel {
     lateinit var winningLotto: WinningLotto
         private set
 
+    lateinit var lottoResult: LottoResult
+        private set
+
     fun setPurchaseAmount(amount: Int) {
         purchaseAmount = amount
     }
@@ -23,5 +27,9 @@ class LottoViewModel {
 
     fun setWinningLotto(winningLotto: WinningLotto) {
         this.winningLotto = winningLotto
+    }
+
+    fun setLottoResult(lottoResult: LottoResult) {
+        this.lottoResult = lottoResult
     }
 }

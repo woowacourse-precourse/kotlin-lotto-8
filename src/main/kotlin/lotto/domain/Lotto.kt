@@ -11,5 +11,11 @@ class Lotto(private val numbers: List<Int>) {
         return numbers.toString()
     }
 
-    // TODO: 추가 기능 구현
+    fun countMatchingNumbers(winningNumbers: List<Int>): Int {
+        return numbers.intersect(winningNumbers.toSet()).size
+    }
+
+    fun containsNumber(number: Int): Boolean {
+        return number in numbers
+    }
 }

@@ -3,6 +3,8 @@ package lotto
 import lotto.domain.LottoMachine
 import lotto.domain.PurchaseAmountValidator
 import lotto.domain.BonusNumberValidator
+import lotto.domain.LottoRank
+import lotto.domain.LottoResult
 import lotto.domain.WinningLotto
 import lotto.domain.WinningNumberValidator
 import lotto.view.InputView
@@ -18,6 +20,7 @@ class LottoGame {
         OutputView.printLottos(lottoViewModel.lottos)
         val winningNumbers = getWinningNumbers()
         getBonusNumber(winningNumbers)
+        calculateResults()
         // TODO: 다음 기능 구현
     }
 
@@ -61,5 +64,16 @@ class LottoGame {
                 OutputView.printErrorMessage(e.message ?: "알 수 없는 에러가 발생했습니다.")
             }
         }
+    }
+
+    private fun calculateResults() {
+        val rankCounts = mutableMapOf<LottoRank, Int>()
+        for (lotto in lottoViewModel.lottos) {
+            val matchCount = lotto.countMatchingNumbers(lottoViewModel.winningLotto.numbers)
+            val bonusMatch = lotto.containsNumber(lottoViewModel.winningLotto.bonusNumber)
+            val rank = LottoRank.valueOf(matchCount, bonusMatch)
+            rankCounts[rank] = rankCounts.getOrDefault(rank, 0) + 1
+        }
+        lottoViewModel.setLottoResult(LottoResult(rankCounts))
     }
 }
