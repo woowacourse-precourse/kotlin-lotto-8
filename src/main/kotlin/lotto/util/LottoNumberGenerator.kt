@@ -5,13 +5,11 @@ import lotto.model.Lotto
 
 class LottoNumberGenerator : LottoGenerator {
     override fun generate(count: Int): List<Lotto> {
-        return (1..count).map { Lotto(generateOne()) }
+        return (Constants.MIN..count).map { Lotto(generateOne()) }
     }
 
     override fun generateOne(): List<Int> {
-        val numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6)
-        return numbers.sorted()
-
+        val numbers = Randoms.pickUniqueNumbersInRange(Constants.MIN, Constants.MAX, Constants.SIZE)
+        return numbers
     }
-
 }

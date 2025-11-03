@@ -11,14 +11,21 @@ class LottoResultTest {
             LottoRank.FIRST to 1,
             LottoRank.FOURTH to 2
         )
-        val purchaseAmount = 5_000L
+        val purchaseAmount = TEST_PURCHASE_AMOUNT
         val lottos = emptyList<Lotto>()
 
         // when
         val result = LottoResult(lottos, rankCount, purchaseAmount)
 
         // then
-        assertThat(result.totalPrize).isEqualTo(2_000_100_000L)
-        assertThat("%.1f".format(result.profitRate)).isEqualTo("40002000.0")
+        assertThat(result.totalPrize).isEqualTo(TEST_EXPECTED_PRIZE)
+        assertThat(TEST_PROFIT_RATE_FORMAT.format(result.profitRate)).isEqualTo(TEST_EXPECTED_PROFIT_RATE)
+    }
+
+    companion object {
+        private const val TEST_PURCHASE_AMOUNT = 5_000L
+        private const val TEST_EXPECTED_PRIZE = 2_000_100_000L
+        private const val TEST_EXPECTED_PROFIT_RATE = "40002000.0"
+        private const val TEST_PROFIT_RATE_FORMAT = "%.1f"
     }
 }

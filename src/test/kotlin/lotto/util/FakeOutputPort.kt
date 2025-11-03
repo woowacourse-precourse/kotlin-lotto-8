@@ -2,7 +2,6 @@ package lotto.util
 
 import lotto.model.Lotto
 import lotto.port.OutputPort
-import lotto.view.OutputMessage
 
 class FakeOutputPort : OutputPort {
 
@@ -31,6 +30,6 @@ class FakeOutputPort : OutputPort {
     }
 
     override fun printProfitRate(profitRate: Double) {
-        output.add(OutputMessage.PROFIT_RATE.format(profitRate))
+        output.add(Constants.PROFIT_RATE.format(profitRate))
     }
 }

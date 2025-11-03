@@ -6,8 +6,6 @@ import lotto.model.WinningLotto
 import lotto.model.Lotto
 import lotto.util.LottoGenerator
 
-
-
 class LottoService(
     private val lottoGenerator: LottoGenerator
 ) {

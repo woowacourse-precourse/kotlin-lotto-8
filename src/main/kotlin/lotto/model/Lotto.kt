@@ -1,16 +1,18 @@
 package lotto.model
 
+import lotto.util.Constants
+
 class Lotto(private val numbers: List<Int>) {
     init {
         val distinctNumbers = numbers.distinct()
 
-        require(numbers.size == LOTTO_SIZE) { "[ERROR] 로또 번호는 6개여야 합니다." }
-        require(distinctNumbers.size == LOTTO_SIZE) { "[ERROR] 로또 번호는 중복될 수 없습니다." }
-        require(numbers.all { it in 1..45 }) {"[ERROR] 로또 번호는 1~45사이의 숫자여야 합니다."}
+        require(numbers.size == Constants.SIZE) { Constants.SIZE_MESSAGE }
+        require(distinctNumbers.size == Constants.SIZE) { Constants.LOTTO_DUPLICATION_MESSAGE }
+        require(numbers.all { it in Constants.MIN..Constants.MAX }) { Constants.LOTTO_DUPLICATION_MESSAGE }
     }
 
     override fun toString(): String {
-        return numbers.joinToString(", ", "[", "]")
+        return numbers.joinToString(LOTTO_DELIMITER, LOTTO_PREFIX, LOTTO_POSTFIX)
     }
 
     fun getNumbers(): List<Int> = numbers.toList()
@@ -20,6 +22,8 @@ class Lotto(private val numbers: List<Int>) {
             return Lotto(numbers.sorted())
         }
 
-        private const val LOTTO_SIZE = 6
+        private const val LOTTO_PREFIX = "["
+        private const val LOTTO_POSTFIX = "]"
+        private const val LOTTO_DELIMITER = ", "
     }
 }

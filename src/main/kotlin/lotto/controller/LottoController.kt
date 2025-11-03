@@ -1,13 +1,12 @@
 package lotto.controller
 
 import lotto.model.Lotto
-import lotto.model.LottoRank
 import lotto.model.LottoResult
 import lotto.model.PurchaseAmount
 import lotto.port.OutputPort
 import lotto.service.InputService
 import lotto.service.LottoService
-import lotto.view.OutputMessage
+import lotto.util.Constants
 
 class LottoController(
     private val inputService: InputService,
@@ -24,7 +23,7 @@ class LottoController(
     }
 
     private fun getPurchaseAmountInput(): PurchaseAmount {
-        outputPort.printMessage(OutputMessage.PURCHASE_AMOUNT)
+        outputPort.printMessage(Constants.PURCHASE_AMOUNT)
         return inputService.getPurchaseAmount()
     }
 
@@ -38,20 +37,20 @@ class LottoController(
 
     private fun getWinningNumbersInput(): List<Int> {
         outputPort.printMessage("")
-        outputPort.printMessage(OutputMessage.WINNING_NUMBER)
+        outputPort.printMessage(Constants.WINNING_NUMBER)
         return inputService.getWinningNumbers()
     }
 
     private fun getBonusNumberInput(winningNumbers: List<Int>): Int {
         outputPort.printMessage("")
-        outputPort.printMessage(OutputMessage.BONUS_NUMBER)
+        outputPort.printMessage(Constants.BONUS_NUMBER)
         return inputService.getBonusNumber(winningNumbers)
     }
 
     private fun displayLottoResults(result: LottoResult) {
         outputPort.printMessage("")
-        outputPort.printMessage(OutputMessage.STATISTICS)
-        outputPort.printMessage(OutputMessage.DASH)
+        outputPort.printMessage(Constants.STATISTICS)
+        outputPort.printMessage(Constants.DASH)
 
         outputPort.printRank(result.toRankStatistics())
         outputPort.printProfitRate(result.profitRate)
