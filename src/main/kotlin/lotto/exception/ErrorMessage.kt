@@ -16,5 +16,6 @@ enum class ErrorMessage(val message: String) {
     DRAW_MUST_BE_COMPLETE("[ERROR] 당첨 번호와 보너스 번호를 모두 설정하세요."),
     TICKET_NUMBERS_MUST_BE_6("[ERROR] 로또 번호는 6개여야 합니다."),
     TICKET_NUMBERS_MUST_BE_UNIQUE("[ERROR] 로또 번호는 중복될 수 없습니다."),
+    WINNING_NUMBERS_ALREADY_SET("[ERROR] 당첨 번호는 한번만 입력 가능합니다.")
 
 }

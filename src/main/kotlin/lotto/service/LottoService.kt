@@ -34,6 +34,7 @@ class LottoService(private val price: Price, private val lottoNumberGenerator: L
 
     fun pickWinnerNumbers(input: String) {
         check(lottoTickets.isNotEmpty()) { ErrorMessage.TICKETS_MUST_BE_PURCHASED_FIRST.message }
+        check(lottoDraw.winningCount() == 0) { ErrorMessage.WINNING_NUMBERS_ALREADY_SET.message }
         val parseNumbers = WinnerNumbers.parseNumbers(input)
         parseNumbers.value.forEach { number ->
             lottoDraw.addWinningNumber(WinnerNumber(number))
