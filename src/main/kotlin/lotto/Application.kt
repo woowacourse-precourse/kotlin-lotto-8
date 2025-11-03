@@ -1,5 +1,14 @@
 package lotto
 
+import lotto.model.LottoPurchaser
+import lotto.presenter.LottoPresenter
+import lotto.util.RandomNumberGenerator
+import lotto.view.ConsoleView
+
 fun main() {
-    // TODO: 프로그램 구현
+    val numberGenerator = RandomNumberGenerator()
+    val lottoPurchaser = LottoPurchaser(numberGenerator)
+    val view = ConsoleView()
+    val presenter = LottoPresenter(view, lottoPurchaser)
+    presenter.run()
 }
