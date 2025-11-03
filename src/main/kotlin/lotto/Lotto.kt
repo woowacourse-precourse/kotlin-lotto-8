@@ -19,6 +19,10 @@ class Lotto(private val numbers: List<Int>) {
         return numbers.contains(number)
     }
 
+    fun countMatches(winningNumbers: List<Int>): Int {
+        return numbers.filter { winningNumbers.contains(it) }.count()
+    }
+
     private fun validateSize(numbers: List<Int>) {
         require(numbers.size == LOTTO_NUMBER_COUNT) {
             "[ERROR] 로또 번호는 ${LOTTO_NUMBER_COUNT}개여야 합니다."

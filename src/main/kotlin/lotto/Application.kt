@@ -11,8 +11,30 @@ fun main() {
 
     printLottos(lottos)
 
-    val winningLotto = readWinningNumbers()
+    val winningNumbers = readWinningNumbers()
+    val winningLotto = Lotto(winningNumbers)
+
     val bonusNumber = readBonusNumber(winningLotto)
+
+    val statistics = calculateStatistics(lottos, winningNumbers, bonusNumber)
+
+}
+
+internal fun calculateStatistics(
+    lottos: List<Lotto>,
+    winningNumbers: List<Int>,
+    bonusNumber: Int
+): Map<Rank, Int> {
+    val statistics = Rank.values().associateWith { 0 }.toMutableMap()
+
+    for (lotto in lottos) {
+        val matchCount = lotto.countMatches(winningNumbers)
+        val bonusMatch = lotto.contains(bonusNumber)
+        val rank = Rank.valueOf(matchCount, bonusMatch)
+
+        statistics[rank] = statistics.getOrDefault(rank, 0) + 1
+    }
+    return statistics
 }
 
 private fun readBonusNumber(winningLotto: Lotto): Int {
@@ -40,13 +62,13 @@ internal fun validateBonusNumber(input: String?, winningLotto: Lotto): Int {
     return number
 }
 
-private fun readWinningNumbers(): Lotto {
+private fun readWinningNumbers(): List<Int> {
     println("\n당첨 번호를 입력해 주세요.")
     while (true) {
         try {
             val input = Console.readLine()
             val winningNumbers = validateWinningNumbers(input)
-            return Lotto(winningNumbers)
+            return winningNumbers
         } catch (e: IllegalArgumentException) {
             println(e.message)
         }
