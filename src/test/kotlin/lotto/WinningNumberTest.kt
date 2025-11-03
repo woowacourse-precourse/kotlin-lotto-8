@@ -48,7 +48,7 @@ class WinningNumberTest {
             validateWinningNumbers(input)
         }
     }
-    
+
     @ParameterizedTest
     @ValueSource(strings = ["1,2,3,4,5,46", "0,1,2,3,4,5"])
     @DisplayName("당첨 번호가 1~45 범위를 벗어날 때 예외 발생")

@@ -15,6 +15,10 @@ class Lotto(private val numbers: List<Int>) {
         return numbers.sorted()
     }
 
+    fun contains(number: Int): Boolean {
+        return numbers.contains(number)
+    }
+
     private fun validateSize(numbers: List<Int>) {
         require(numbers.size == LOTTO_NUMBER_COUNT) {
             "[ERROR] 로또 번호는 ${LOTTO_NUMBER_COUNT}개여야 합니다."

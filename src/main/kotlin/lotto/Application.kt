@@ -12,6 +12,32 @@ fun main() {
     printLottos(lottos)
 
     val winningLotto = readWinningNumbers()
+    val bonusNumber = readBonusNumber(winningLotto)
+}
+
+private fun readBonusNumber(winningLotto: Lotto): Int {
+    println("\n보너스 번호를 입력해 주세요.")
+    while (true) {
+        try {
+            val input = Console.readLine()
+            val bonusNumber = validateBonusNumber(input, winningLotto)
+            return bonusNumber
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }
+    }
+}
+
+internal fun validateBonusNumber(input: String?, winningLotto: Lotto): Int {
+    require(!input.isNullOrBlank()) { "[ERROR] 보너스 번호는 비어있을 수 없습니다." }
+
+    val number = parseNumber(input)
+
+    require(number in 1..45) { "[ERROR] 보너스 번호는 1부터 45 사이의 숫자여야 합니다." }
+
+    require(!winningLotto.contains(number)) { "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다." }
+
+    return number
 }
 
 private fun readWinningNumbers(): Lotto {
