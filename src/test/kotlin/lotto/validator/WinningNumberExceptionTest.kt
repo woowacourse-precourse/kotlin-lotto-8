@@ -1,5 +1,6 @@
 package lotto.validator
 
+import lotto.util.Parser
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
@@ -7,7 +8,7 @@ import java.util.stream.Stream
 
 class WinningNumberExceptionTest {
 
-    private val validator = InputValidator()
+    private val validator = InputValidator(Parser())
 
     @ParameterizedTest
     @MethodSource("provideWinningNumber")

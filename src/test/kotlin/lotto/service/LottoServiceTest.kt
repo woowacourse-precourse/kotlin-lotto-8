@@ -3,8 +3,8 @@ package lotto.service
 import lotto.util.FakeLottoNumberGenerator
 import org.junit.jupiter.api.Test
 import org.assertj.core.api.Assertions.assertThat
-import lotto.domain.LottoRank
-import lotto.domain.PurchaseAmount
+import lotto.model.LottoRank
+import lotto.model.PurchaseAmount
 import lotto.util.TestConstants
 
 class LottoServiceTest {

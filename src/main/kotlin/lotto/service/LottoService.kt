@@ -1,9 +1,9 @@
 package lotto.service
 
-import lotto.domain.LottoResult
-import lotto.domain.PurchaseAmount
-import lotto.domain.WinningLotto
-import lotto.domain.Lotto
+import lotto.model.LottoResult
+import lotto.model.PurchaseAmount
+import lotto.model.WinningLotto
+import lotto.model.Lotto
 import lotto.util.LottoGenerator
 
 

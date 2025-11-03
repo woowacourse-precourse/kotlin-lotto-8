@@ -1,7 +1,7 @@
 package lotto.util
 
 import camp.nextstep.edu.missionutils.Randoms
-import lotto.domain.Lotto
+import lotto.model.Lotto
 
 class LottoNumberGenerator : LottoGenerator {
     override fun generate(count: Int): List<Lotto> {

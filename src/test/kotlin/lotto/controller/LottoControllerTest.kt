@@ -29,7 +29,7 @@ class LottoControllerTest {
             (START..END).map { TEST_FAKE_LOTTO }
         )
 
-        val inputService = InputService(fakeInputPort, InputValidator(), Parser())
+        val inputService = InputService(fakeInputPort, InputValidator(Parser()), Parser())
         val lottoService = LottoService(fakeLottoNumberGenerator)
         val controller = LottoController(inputService, lottoService, fakeOutputPort)
 

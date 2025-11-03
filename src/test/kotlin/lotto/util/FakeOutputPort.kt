@@ -1,7 +1,8 @@
 package lotto.util
 
-import lotto.domain.Lotto
+import lotto.model.Lotto
 import lotto.port.OutputPort
+import lotto.view.OutputMessage
 
 class FakeOutputPort : OutputPort {
 
@@ -30,6 +31,6 @@ class FakeOutputPort : OutputPort {
     }
 
     override fun printProfitRate(profitRate: Double) {
-        output.add("총 수익률은 ${profitRate}%입니다.")
+        output.add(OutputMessage.PROFIT_RATE.format(profitRate))
     }
 }

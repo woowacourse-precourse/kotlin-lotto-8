@@ -1,5 +1,6 @@
 package lotto.validator
 
+import lotto.util.Parser
 import lotto.util.TestConstants
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
@@ -9,7 +10,7 @@ import org.junit.jupiter.api.Test
 
 class BonusNumberExceptionTest {
 
-    private val validator = InputValidator()
+    private val validator = InputValidator(Parser())
 
     @ParameterizedTest
     @MethodSource("provideValidBonusNumber")

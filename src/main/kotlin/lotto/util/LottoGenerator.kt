@@ -1,6 +1,6 @@
 package lotto.util
 
-import lotto.domain.Lotto
+import lotto.model.Lotto
 
 interface LottoGenerator {
     fun generate(count: Int): List<Lotto>

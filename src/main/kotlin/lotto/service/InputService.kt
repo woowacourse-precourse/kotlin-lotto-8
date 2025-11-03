@@ -3,8 +3,7 @@ package lotto.service
 import lotto.port.InputPort
 import lotto.validator.InputValidator
 import lotto.util.Parser
-import lotto.domain.PurchaseAmount
-import lotto.util.OutputMessage
+import lotto.model.PurchaseAmount
 
 class InputService(
     private val inputPort: InputPort,

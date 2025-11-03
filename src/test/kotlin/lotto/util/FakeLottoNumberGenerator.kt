@@ -1,6 +1,6 @@
 package lotto.util
 
-import lotto.domain.Lotto
+import lotto.model.Lotto
 
 class FakeLottoNumberGenerator(
     private val fakeNumbers: List<List<Int>>
