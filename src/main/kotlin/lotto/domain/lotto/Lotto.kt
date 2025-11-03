@@ -4,12 +4,13 @@ import lotto.domain.dto.LottoMatchResultDto
 import lotto.domain.result.BonusNumber
 import lotto.domain.result.LottoDraw
 import lotto.domain.result.WinnerNumber
+import lotto.exception.ErrorMessage
 
 class Lotto(private val numbers: List<Int>) {
     init {
-        require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
+        require(numbers.size == 6) { ErrorMessage.TICKET_NUMBERS_MUST_BE_6.message }
         val set = numbers.toSet()
-        require(set.size == 6) { "[ERROR] 로또 번호는 중복될수 없습니다." }
+        require(set.size == 6) { ErrorMessage.TICKET_NUMBERS_MUST_BE_6 }
     }
 
     fun evaluateMatches(numeric: LottoDraw): LottoMatchResultDto {

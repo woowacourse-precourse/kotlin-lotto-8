@@ -13,6 +13,8 @@ enum class ErrorMessage(val message: String) {
     UNEXPECTED_TICKET_COUNT("[ERROR] 생성된 티켓 수가 가격과 일치하지 않습니다."),
     TICKETS_ALREADY_PURCHASED("[ERROR] 이미 티켓을 구매한 상태입니다."),
     BONUS_NUMBER_ALREADY_SET("[ERROR] 보너스 번호는 한번만 입력 가능합니다."),
-    DRAW_MUST_BE_COMPLETE("[ERROR] 당첨 번호와 보너스 번호를 모두 설정하세요.")
+    DRAW_MUST_BE_COMPLETE("[ERROR] 당첨 번호와 보너스 번호를 모두 설정하세요."),
+    TICKET_NUMBERS_MUST_BE_6("[ERROR] 로또 번호는 6개여야 합니다."),
+    TICKET_NUMBERS_MUST_BE_UNIQUE("[ERROR] 로또 번호는 중복될 수 없습니다."),
 
 }
