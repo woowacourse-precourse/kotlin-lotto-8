@@ -1,6 +1,6 @@
 package lotto.viewmodel
 
-import lotto.Lotto
+import lotto.domain.Lotto
 
 class LottoViewModel {
     var purchaseAmount: Int = 0

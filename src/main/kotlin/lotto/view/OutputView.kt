@@ -1,6 +1,6 @@
 package lotto.view
 
-import lotto.Lotto
+import lotto.domain.Lotto
 import lotto.util.ERROR_PREFIX
 
 object OutputView {
