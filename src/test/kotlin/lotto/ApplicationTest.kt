@@ -49,6 +49,22 @@ class ApplicationTest : NsTest() {
         }
     }
 
+    @Test
+    fun `지불한 가격이 1000단위가 아닐 경우`() {
+        assertSimpleTest {
+            runException("100")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `로또 번호가 1부터 45 사이가 아닐 경우`() {
+        assertSimpleTest {
+            runException("1000", "0,1,2,3,4,5")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
     override fun runMain() {
         main()
     }
