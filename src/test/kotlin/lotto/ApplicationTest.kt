@@ -40,14 +40,77 @@ class ApplicationTest : NsTest() {
             listOf(1, 3, 5, 14, 22, 45)
         )
     }
-
-    @Test
-    fun `예외 테스트`() {
-        assertSimpleTest {
-            runException("1000j")
-            assertThat(output()).contains(ERROR_MESSAGE)
-        }
-    }
+	@Test
+	fun `예외 테스트 - 구입 금액이 숫자가 아닌 경우`() {
+		assertSimpleTest {
+			runException("1000j")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 구입 금액이 1000원 단위가 아닌 경우`() {
+		assertSimpleTest {
+			runException("1001")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 당첨 번호가 숫자가 아닌 경우`() {
+		assertSimpleTest {
+			runException("8000", "1,2,3,4,5,a")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 당첨 번호가 6개가 아닌 경우`() {
+		assertSimpleTest {
+			runException("8000", "1,2,3,4,5")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 당첨 번호가 1~45 범위를 벗어난 경우`() {
+		assertSimpleTest {
+			runException("8000", "1,2,3,4,5,46")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 당첨 번호가 중복된 경우`() {
+		assertSimpleTest {
+			runException("8000", "1,2,3,4,5,5")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 보너스 번호가 숫자가 아닌 경우`() {
+		assertSimpleTest {
+			runException("8000", "1,2,3,4,5,6", "a")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 보너스 번호가 1~45 범위를 벗어난 경우`() {
+		assertSimpleTest {
+			runException("8000", "1,2,3,4,5,6", "46")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
+	
+	@Test
+	fun `예외 테스트 - 보너스 번호가 당첨 번호와 중복된 경우`() {
+		assertSimpleTest {
+			runException("8000", "1,2,3,4,5,6", "6")
+			assertThat(output()).contains(ERROR_MESSAGE)
+		}
+	}
 
     override fun runMain() {
         main()
