@@ -1,5 +1,11 @@
 package lotto
 
+import camp.nextstep.edu.missionutils.Randoms
+
 fun main() {
-    // TODO: 프로그램 구현
+    val inputView = InputView()
+    val outputView = OutputView()
+    val lottoGame = LottoGame(inputView, outputView)
+
+    lottoGame.run()
 }
