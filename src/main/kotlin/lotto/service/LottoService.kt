@@ -1,5 +1,6 @@
 package lotto.service
 
+import lotto.domain.NumbersProvider
 import lotto.domain.Price
 import lotto.domain.RandomNumberProvider
 import lotto.domain.dto.LottoResultDto
@@ -20,7 +21,7 @@ class LottoService(private val price: Price, private val lottoNumberGenerator: L
     private val lottoDraw = LottoDraw()
 
     fun purchaseLottoTickets(): List<LottoTicketDto> {
-        val generateTickets = lottoNumberGenerator.generateTickets(price, RandomNumberProvider)
+        val generateTickets = lottoNumberGenerator.generateTickets(price)
         generateTickets.forEach { ticketNumber -> lottoTickets.add(Lotto(ticketNumber)) }
         return generateTickets.map { ticket -> LottoTicketDto(ticket) }
     }
@@ -39,7 +40,11 @@ class LottoService(private val price: Price, private val lottoNumberGenerator: L
     }
 
     fun evaluateResults(): LottoResultDto {
-        val matchResults = lottoTickets.map { lotto -> lotto.evaluateMatches(lottoDraw) }
+        if(lottoTickets.isEmpty()) {
+            throw IllegalStateException("에러발생")
+        }
+        val matchResults = lottoTickets.map { lotto ->
+            lotto.evaluateMatches(lottoDraw) }
         val summary = LottoMatchResult(price)
         matchResults.forEach { lottoMatchResultDto -> summary.record(lottoMatchResultDto)}
         return summary.toResultDto()

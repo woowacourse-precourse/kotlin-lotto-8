@@ -2,6 +2,7 @@ package lotto.controller
 
 import lotto.domain.lotto.LottoNumberGenerator
 import lotto.domain.Price
+import lotto.domain.RandomNumberProvider
 import lotto.domain.dto.LottoResultDto
 import lotto.service.LottoService
 import lotto.view.InputView
@@ -16,7 +17,7 @@ class LottoController(
     fun run() {
         val price = readPriceValid()
 
-        val lottoService = LottoService(price, LottoNumberGenerator)
+        val lottoService = LottoService(price, LottoNumberGenerator(RandomNumberProvider))
 
         val purchaseLottoTickets = lottoService.purchaseLottoTickets()
 
