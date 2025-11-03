@@ -2,6 +2,7 @@ package lotto
 
 import lotto.domain.LottoMachine
 import lotto.domain.PurchaseAmountValidator
+import lotto.domain.BonusNumberValidator
 import lotto.domain.WinningLotto
 import lotto.domain.WinningNumberValidator
 import lotto.view.InputView
@@ -15,7 +16,8 @@ class LottoGame {
         getPurchaseAmount()
         generateLottos()
         OutputView.printLottos(lottoViewModel.lottos)
-        getWinningNumbers()
+        val winningNumbers = getWinningNumbers()
+        getBonusNumber(winningNumbers)
         // TODO: 다음 기능 구현
     }
 
@@ -37,12 +39,23 @@ class LottoGame {
         lottoViewModel.setLottos(lottos)
     }
 
-    private fun getWinningNumbers() {
+    private fun getWinningNumbers(): List<Int> {
         while (true) {
             try {
                 val input = InputView.readWinningNumbers()
-                val numbers = WinningNumberValidator.validate(input)
-                lottoViewModel.setWinningLotto(WinningLotto(numbers))
+                return WinningNumberValidator.validate(input)
+            } catch (e: IllegalArgumentException) {
+                OutputView.printErrorMessage(e.message ?: "알 수 없는 에러가 발생했습니다.")
+            }
+        }
+    }
+
+    private fun getBonusNumber(winningNumbers: List<Int>) {
+        while (true) {
+            try {
+                val input = InputView.readBonusNumber()
+                val bonusNumber = BonusNumberValidator.validate(input, winningNumbers)
+                lottoViewModel.setWinningLotto(WinningLotto(winningNumbers, bonusNumber))
                 break
             } catch (e: IllegalArgumentException) {
                 OutputView.printErrorMessage(e.message ?: "알 수 없는 에러가 발생했습니다.")
