@@ -10,19 +10,22 @@ import lotto.view.InputView
 import lotto.view.OutputView
 
 fun main() {
-    val inputPort = InputView
-    val outputPort = OutputView
-    val validator = InputValidator()
-    val parser = Parser()
-    val lottoGenerator = LottoNumberGenerator()
-
-    val inputService = InputService(inputPort, validator, parser)
-    val lottoService = LottoService(lottoGenerator)
-
-    val controller = LottoController(inputService, lottoService, outputPort)
-
-    controller.run()
+    LottoConfig.createController().run()
 }
 
+object LottoConfig {
+    fun createController(): LottoController {
+        val inputPort = InputView
+        val outputPort = OutputView
+        val parser = Parser()
+        val validator = InputValidator(parser)
+        val lottoGenerator = LottoNumberGenerator()
+
+        val inputService = InputService(inputPort, validator, parser)
+        val lottoService = LottoService(lottoGenerator)
+
+        return LottoController(inputService, lottoService, outputPort)
+    }
+}
 
 
