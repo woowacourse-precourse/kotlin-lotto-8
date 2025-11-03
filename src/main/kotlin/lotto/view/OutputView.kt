@@ -1,10 +1,13 @@
 package lotto.view
 
 import lotto.domain.Lotto
+import lotto.domain.LottoRank
+import lotto.domain.LottoResult
 import lotto.util.ERROR_PREFIX
 
 object OutputView {
     private const val PURCHASE_COUNT_MESSAGE = "%d개를 구매했습니다."
+    private const val WINNING_STATISTICS_HEADER = "당첨 통계\n---"
 
     fun printErrorMessage(message: String) = println("$ERROR_PREFIX$message")
 
@@ -14,5 +17,17 @@ object OutputView {
             println(lotto)
         }
         println()
+    }
+
+    fun printWinningResult(lottoResult: LottoResult) {
+        println(WINNING_STATISTICS_HEADER)
+        LottoRank.entries.filter { it != LottoRank.MISS }.sortedBy { it.winningMoney }.forEach { rank ->
+            val count = lottoResult.rankCounts.getOrDefault(rank, 0)
+            val message = when (rank) {
+                LottoRank.SECOND -> "${rank.matchCount}개 일치, 보너스 볼 일치 (%,d원) - ${count}개".format(rank.winningMoney)
+                else -> "${rank.matchCount}개 일치 (%,d원) - ${count}개".format(rank.winningMoney)
+            }
+            println(message)
+        }
     }
 }

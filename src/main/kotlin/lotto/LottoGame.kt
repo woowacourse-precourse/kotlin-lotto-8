@@ -21,6 +21,7 @@ class LottoGame {
         val winningNumbers = getWinningNumbers()
         getBonusNumber(winningNumbers)
         calculateResults()
+        OutputView.printWinningResult(lottoViewModel.lottoResult)
         // TODO: 다음 기능 구현
     }
 
