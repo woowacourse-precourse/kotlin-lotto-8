@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.model
 
 import lotto.util.TestConstants
 import org.assertj.core.api.Assertions.assertThat

@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.model
 
 class WinningLotto(
     private val winningNumber: List<Int>,

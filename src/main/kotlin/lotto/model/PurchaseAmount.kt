@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.model
 
 @JvmInline
 value class PurchaseAmount(val value: Long) {

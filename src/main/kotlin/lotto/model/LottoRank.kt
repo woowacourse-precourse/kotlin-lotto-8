@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.model
 
 enum class LottoRank(
     val matchCount: Int,

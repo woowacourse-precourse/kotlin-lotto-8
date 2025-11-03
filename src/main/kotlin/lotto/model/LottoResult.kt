@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.model
 
 data class LottoResult(
     val lottos: List<Lotto>,
@@ -10,4 +10,12 @@ data class LottoResult(
     }
 
     val profitRate: Double = (totalPrize.toDouble() / purchaseAmount) * 100
+
+    fun toRankStatistics(): List<Pair<String, Int>> {
+        return LottoRank.entries
+            .filter { it != LottoRank.NONE }
+            .map { rank ->
+                rank.description to rankCount.getOrDefault(rank, 0)
+            }
+    }
 }
