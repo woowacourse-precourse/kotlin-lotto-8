@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.domain.validator
 
 object WinningNumberValidator {
     private const val LOTTO_NUMBERS_COUNT = 6

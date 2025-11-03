@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.domain.model
 
 class WinningLotto(val numbers: List<Int>, val bonusNumber: Int) {
     init {

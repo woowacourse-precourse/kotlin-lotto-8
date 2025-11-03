@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.domain.model
 
 class LottoResult(val rankCounts: Map<LottoRank, Int>) {
     fun getTotalWinningMoney(): Long {

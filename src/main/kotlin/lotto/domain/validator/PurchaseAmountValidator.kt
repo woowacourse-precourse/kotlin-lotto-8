@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.domain.validator
 
 object PurchaseAmountValidator {
     private const val UNIT = 1000

@@ -1,4 +1,4 @@
-package lotto.domain
+package lotto.domain.validator
 
 object BonusNumberValidator {
     private const val LOTTO_NUMBER_MIN = 1

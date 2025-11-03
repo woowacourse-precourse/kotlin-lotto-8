@@ -1,12 +1,12 @@
 package lotto
 
 import lotto.domain.LottoMachine
-import lotto.domain.PurchaseAmountValidator
-import lotto.domain.BonusNumberValidator
-import lotto.domain.LottoRank
-import lotto.domain.LottoResult
-import lotto.domain.WinningLotto
-import lotto.domain.WinningNumberValidator
+import lotto.domain.validator.PurchaseAmountValidator
+import lotto.domain.validator.BonusNumberValidator
+import lotto.domain.model.LottoRank
+import lotto.domain.model.LottoResult
+import lotto.domain.model.WinningLotto
+import lotto.domain.validator.WinningNumberValidator
 import lotto.view.InputView
 import lotto.view.OutputView
 import lotto.viewmodel.LottoViewModel
