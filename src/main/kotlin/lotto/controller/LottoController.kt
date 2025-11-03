@@ -1,10 +1,13 @@
 package lotto.controller
 
-import lotto.domain.LottoRank
+import lotto.model.Lotto
+import lotto.model.LottoRank
+import lotto.model.LottoResult
+import lotto.model.PurchaseAmount
 import lotto.port.OutputPort
 import lotto.service.InputService
 import lotto.service.LottoService
-import lotto.util.OutputMessage
+import lotto.view.OutputMessage
 
 class LottoController(
     private val inputService: InputService,
@@ -12,37 +15,45 @@ class LottoController(
     private val outputPort: OutputPort
 ) {
     fun run() {
-        outputPort.printMessage(OutputMessage.PURCHASE_AMOUNT)
-        val purchaseAmount = inputService.getPurchaseAmount()
-        val count = purchaseAmount.getCount()
+        val purchaseAmount = getPurchaseAmountInput()
+        val lottos = generateAndDisplayLottos(purchaseAmount)
+        val winningNumbers = getWinningNumbersInput()
+        val bonusNumber = getBonusNumberInput(winningNumbers)
+        val result = lottoService.play(lottos, purchaseAmount, winningNumbers, bonusNumber)
+        displayLottoResults(result)
+    }
 
+    private fun getPurchaseAmountInput(): PurchaseAmount {
+        outputPort.printMessage(OutputMessage.PURCHASE_AMOUNT)
+        return inputService.getPurchaseAmount()
+    }
+
+    private fun generateAndDisplayLottos(purchaseAmount: PurchaseAmount): List<Lotto> {
         val lottos = lottoService.generateLottos(purchaseAmount)
         outputPort.printMessage("")
-        outputPort.printPurchaseQuantity(count)
+        outputPort.printPurchaseQuantity(purchaseAmount.getCount())
         outputPort.printLottoNumbers(lottos)
+        return lottos
+    }
 
+    private fun getWinningNumbersInput(): List<Int> {
         outputPort.printMessage("")
         outputPort.printMessage(OutputMessage.WINNING_NUMBER)
-        val winningNumbers = inputService.getWinningNumbers()
+        return inputService.getWinningNumbers()
+    }
 
+    private fun getBonusNumberInput(winningNumbers: List<Int>): Int {
         outputPort.printMessage("")
         outputPort.printMessage(OutputMessage.BONUS_NUMBER)
-        val bonusNumber = inputService.getBonusNumber(winningNumbers)
+        return inputService.getBonusNumber(winningNumbers)
+    }
 
-        val result = lottoService.play(lottos, purchaseAmount, winningNumbers, bonusNumber)
-
+    private fun displayLottoResults(result: LottoResult) {
         outputPort.printMessage("")
         outputPort.printMessage(OutputMessage.STATISTICS)
         outputPort.printMessage(OutputMessage.DASH)
 
-        val rankStatistics = LottoRank.values()
-            .filter { it != LottoRank.NONE }
-            .map { rank ->
-                val count = result.rankCount.getOrDefault(rank, 0)
-                rank.description to count
-            }
-        outputPort.printRank(rankStatistics)
-
+        outputPort.printRank(result.toRankStatistics())
         outputPort.printProfitRate(result.profitRate)
     }
 }
