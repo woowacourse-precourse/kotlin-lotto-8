@@ -14,14 +14,13 @@ enum class LottoRank(
     NONE(0, 0, "꽝");
 
     companion object {
-        fun of(matchCount: Int, bonus: Boolean): LottoRank? {
-            if (matchCount == FIRST.matchCount) return FIRST
-            if (matchCount == SECOND.matchCount) {
-                return if (bonus) SECOND else THIRD
-            }
-            if (matchCount == FOURTH.matchCount) return FOURTH
-            if (matchCount == FIFTH.matchCount) return FIFTH
-            return null
+        fun of(matchCount: Int, bonus: Boolean): LottoRank? = when{
+            matchCount == FIRST.matchCount -> FIRST
+            matchCount == SECOND.matchCount && bonus -> SECOND
+            matchCount == THIRD.matchCount -> THIRD
+            matchCount == FOURTH.matchCount -> FOURTH
+            matchCount == FIFTH.matchCount -> FIFTH
+            else -> null
         }
     }
 }
