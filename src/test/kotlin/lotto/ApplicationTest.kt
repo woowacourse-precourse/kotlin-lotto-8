@@ -49,6 +49,62 @@ class ApplicationTest : NsTest() {
         }
     }
 
+    @Test
+    fun `음의 정수 예외 테스트`() {
+        assertSimpleTest {
+            runException("-1000")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `1000원으로 떨어지지 않는 정수 예외 테스트`() {
+        assertSimpleTest {
+            runException("500")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `당첨 번호 예외 테스트 1~45 숫자 테스트`() {
+        assertSimpleTest {
+            runException("2000", "0,1,2,3,4,5")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `당첨 번호 예외 테스트 6개 숫자 테스트`() {
+        assertSimpleTest {
+            runException("2000", "1,2,3,4,5")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `당첨 번호 예외 테스트 중복 숫자 테스트`() {
+        assertSimpleTest {
+            runException("2000", "1,2,3,4,5,5")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `보너스 번호 예외 테스트 1~45 숫자 테스트`() {
+        assertSimpleTest {
+            runException("2000", "1,2,3,4,5,6", "0")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
+    @Test
+    fun `보너스 번호 예외 테스트 중복 숫자 테스트`() {
+        assertSimpleTest {
+            runException("2000", "1,2,3,4,5,6", "1")
+            assertThat(output()).contains(ERROR_MESSAGE)
+        }
+    }
+
     override fun runMain() {
         main()
     }
