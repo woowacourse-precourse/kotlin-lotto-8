@@ -57,7 +57,7 @@ class StatisticsTest {
         val bonusNumber = 7
 
         val statistics = calculateStatistics(lottos, winningNumbers, bonusNumber)
-        
+
         assertThat(statistics[Rank.FIRST]).isEqualTo(0)
         assertThat(statistics[Rank.FIFTH]).isEqualTo(0)
         assertThat(statistics[Rank.MISS]).isEqualTo(2)

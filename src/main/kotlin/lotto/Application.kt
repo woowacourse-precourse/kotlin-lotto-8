@@ -2,6 +2,7 @@ package lotto
 
 import camp.nextstep.edu.missionutils.Console
 import camp.nextstep.edu.missionutils.Randoms
+import kotlin.math.round
 
 private const val LOTTO_PRICE_UNIT = 1000
 
@@ -18,6 +19,20 @@ fun main() {
 
     val statistics = calculateStatistics(lottos, winningNumbers, bonusNumber)
 
+    val profitRate = calculateProfitRate(statistics, purchaseAmount)
+
+}
+
+internal fun calculateProfitRate(statistics: Map<Rank, Int>, purchaseAmount: Int): Double {
+    val totalPrize = statistics.map { (rank, count) ->
+        rank.prizeMoney * count
+    }.sum()
+
+    if (purchaseAmount == 0) return 0.0
+
+    val rate = (totalPrize.toDouble() / purchaseAmount.toDouble()) * 100.0
+
+    return round(rate * 10.0) / 10.0
 }
 
 internal fun calculateStatistics(
