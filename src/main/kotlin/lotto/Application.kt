@@ -2,6 +2,31 @@ package lotto
 
 import camp.nextstep.edu.missionutils.Randoms
 
+fun main() {
+    val purchaseAmount = try {
+        InputView.readPurchaseAmount()
+    } catch (e: IllegalArgumentException) {
+        println(e.message)
+        return
+    }
+
+    val ticketCount = purchaseAmount / 1000
+    val tickets = List(ticketCount) {
+        Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6))
+    }
+    OutputView.showTickets(tickets)
+
+    val winningNumbers = InputView.readWinningNumbers()
+    val bonusNumber = InputView.readBonusNumber()
+
+    val results = tickets.map { lotto ->
+        val matched = lotto.matchCount(winningNumbers)
+        val hasBonus = lotto.hasBonus(bonusNumber)
+        getLottoRank(matched, hasBonus)
+    }
+
+    OutputView.showResult(results, purchaseAmount)
+}
 
 enum class LottoWinning(
     val matchCount: Int,
