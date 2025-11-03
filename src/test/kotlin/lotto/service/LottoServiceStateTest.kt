@@ -1,6 +1,6 @@
 package lotto.service
 
-import lotto.domain.NumbersProvider
+import lotto.utils.NumbersProvider
 import lotto.domain.Price
 import lotto.domain.lotto.LottoNumberGenerator
 import lotto.exception.ErrorMessage

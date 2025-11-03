@@ -3,6 +3,9 @@ package lotto.domain.result
 
 import lotto.domain.Price
 import lotto.domain.lotto.Lotto
+import lotto.domain.lotto.LottoDraw
+import lotto.domain.numbers.BonusNumber
+import lotto.domain.numbers.WinnerNumber
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

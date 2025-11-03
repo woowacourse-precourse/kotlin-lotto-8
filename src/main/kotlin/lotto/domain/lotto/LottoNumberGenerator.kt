@@ -1,6 +1,6 @@
 package lotto.domain.lotto
 
-import lotto.domain.NumbersProvider
+import lotto.utils.NumbersProvider
 import lotto.domain.Price
 
 class LottoNumberGenerator(private val numbersProvider: NumbersProvider) {

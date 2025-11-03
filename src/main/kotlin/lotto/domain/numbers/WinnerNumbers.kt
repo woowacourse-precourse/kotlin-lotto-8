@@ -1,8 +1,7 @@
-package lotto.domain.result
+package lotto.domain.numbers
 
-import lotto.exception.ErrorMessage
 import lotto.domain.lotto.LottoText
-import lotto.domain.lotto.LottoText.DELIMITER
+import lotto.exception.ErrorMessage
 
 @JvmInline
 value class WinnerNumbers private constructor(val value: List<Int>) {
@@ -13,7 +12,7 @@ value class WinnerNumbers private constructor(val value: List<Int>) {
 
     companion object {
         fun parseNumbers(input: String): WinnerNumbers {
-            val numberTokens = input.split(DELIMITER)
+            val numberTokens = input.split(LottoText.DELIMITER)
             require(numberTokens.size == 6) { ErrorMessage.LOTTO_NUMBERS_MUST_BE_6.message }
             val numbers = numberTokens.map { value ->
                 val number = value.trim().toIntOrNull()

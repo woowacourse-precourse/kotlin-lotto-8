@@ -1,5 +1,6 @@
 package lotto.domain.result
 
+import lotto.domain.numbers.BonusNumber
 import lotto.exception.ErrorMessage
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.DisplayName

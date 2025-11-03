@@ -1,6 +1,8 @@
-package lotto.domain.result
+package lotto.domain.lotto
 
-
+import lotto.domain.numbers.BonusNumber
+import lotto.domain.numbers.Numeric
+import lotto.domain.numbers.WinnerNumber
 import lotto.exception.ErrorMessage
 
 class LottoDraw : Iterable<Numeric> {

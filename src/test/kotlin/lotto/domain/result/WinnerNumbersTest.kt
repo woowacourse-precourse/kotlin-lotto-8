@@ -1,5 +1,6 @@
 package lotto.domain.result
 
+import lotto.domain.numbers.WinnerNumbers
 import lotto.exception.ErrorMessage
 import lotto.exception.ErrorMessage.INVALID_NUMBER_INPUT
 import lotto.exception.ErrorMessage.LOTTO_NUMBER_MUST_BE_IN_RANGE_1_TO_45

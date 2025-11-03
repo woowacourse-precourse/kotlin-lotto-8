@@ -1,4 +1,6 @@
-package lotto.domain.result
+package lotto.domain.numbers
+
+import lotto.domain.numbers.Numeric
 
 @JvmInline
 value class WinnerNumber(private val value: Int) : Numeric {

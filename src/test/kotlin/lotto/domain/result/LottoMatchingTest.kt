@@ -1,6 +1,10 @@
 package lotto.domain.result
 
 import lotto.domain.lotto.Lotto
+import lotto.domain.lotto.LottoDraw
+import lotto.domain.numbers.BonusNumber
+import lotto.domain.numbers.Numeric
+import lotto.domain.numbers.WinnerNumber
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertInstanceOf

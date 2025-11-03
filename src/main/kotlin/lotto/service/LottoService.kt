@@ -1,19 +1,19 @@
 package lotto.service
 
-import lotto.domain.NumbersProvider
+import lotto.utils.NumbersProvider
 import lotto.domain.Price
-import lotto.domain.RandomNumberProvider
+import lotto.utils.RandomNumberProvider
 import lotto.domain.dto.LottoResultDto
 import lotto.domain.dto.LottoTicketDto
 import lotto.domain.lotto.Lotto
 
 import lotto.domain.lotto.LottoNumberGenerator
 import lotto.domain.lotto.LottoText
-import lotto.domain.result.BonusNumber
+import lotto.domain.numbers.BonusNumber
 import lotto.domain.result.LottoMatchResult
-import lotto.domain.result.LottoDraw
-import lotto.domain.result.WinnerNumber
-import lotto.domain.result.WinnerNumbers
+import lotto.domain.lotto.LottoDraw
+import lotto.domain.numbers.WinnerNumber
+import lotto.domain.numbers.WinnerNumbers
 import lotto.exception.ErrorMessage
 
 
