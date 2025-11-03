@@ -1,4 +1,4 @@
-package lotto.view
+package lotto.domain.lotto
 
 object LottoText {
     const val MIN = 1

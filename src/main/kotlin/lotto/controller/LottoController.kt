@@ -46,6 +46,9 @@ class LottoController(
             } catch (e: IllegalArgumentException) {
                 println(e.message)
                 println()
+            } catch (e: IllegalStateException) {
+                println(e.message)
+                println()
             }
         }
     }
@@ -59,6 +62,8 @@ class LottoController(
                 return
             } catch (e: IllegalArgumentException) {
                 println(e.message)
+            } catch (e: IllegalStateException) {
+                println(e.message)
             }
         }
     }
@@ -71,6 +76,8 @@ class LottoController(
                 lottoService.pickBonusNumber(rawBonusNumber)
                 return
             } catch (e: IllegalArgumentException) {
+                println(e.message)
+            } catch (e: IllegalStateException) {
                 println(e.message)
             }
         }

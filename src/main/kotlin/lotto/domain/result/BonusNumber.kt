@@ -1,7 +1,7 @@
 package lotto.domain.result
 
 import lotto.exception.ErrorMessage
-import lotto.view.LottoText
+import lotto.domain.lotto.LottoText
 
 @JvmInline
 value class BonusNumber private constructor(private val value: Int) : Numeric {

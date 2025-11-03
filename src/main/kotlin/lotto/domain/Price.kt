@@ -1,7 +1,7 @@
 package lotto.domain
 
 import lotto.exception.ErrorMessage
-import lotto.view.LottoText.THOUSAND_WON
+import lotto.domain.lotto.LottoText.THOUSAND_WON
 
 @JvmInline
 value class Price private constructor(val value: Int) {

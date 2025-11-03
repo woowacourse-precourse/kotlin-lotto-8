@@ -2,7 +2,6 @@ package lotto.domain.lotto
 
 import lotto.domain.NumbersProvider
 import lotto.domain.Price
-import lotto.view.LottoText
 
 class LottoNumberGenerator(private val numbersProvider: NumbersProvider) {
 

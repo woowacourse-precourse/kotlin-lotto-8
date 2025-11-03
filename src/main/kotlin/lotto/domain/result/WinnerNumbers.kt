@@ -1,8 +1,8 @@
 package lotto.domain.result
 
 import lotto.exception.ErrorMessage
-import lotto.view.LottoText
-import lotto.view.LottoText.DELIMITER
+import lotto.domain.lotto.LottoText
+import lotto.domain.lotto.LottoText.DELIMITER
 
 @JvmInline
 value class WinnerNumbers private constructor(val value: List<Int>) {

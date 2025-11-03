@@ -1,7 +1,7 @@
 package lotto.domain
 
 import camp.nextstep.edu.missionutils.Randoms
-import lotto.view.LottoText
+import lotto.domain.lotto.LottoText
 
 object RandomNumberProvider : NumbersProvider {
     override fun generateNumber(): MutableList<Int> {
