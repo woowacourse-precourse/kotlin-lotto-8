@@ -38,7 +38,7 @@
 * ### 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시킨후 애플리케이션은 종료되어야 한다. "[ERROR]"로 시작하는 에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다.
 * ### Exception이 아닌 IllegalArgumentException, IllegalStateException 등과 같은 명확한 유형을 처리한다.
 
-  ### 예외 케이스
+  ### IllegalArgumentException 예외 케이스
       1. 로또 구입 금액 입력
         
       - 숫자로 변환할수 없는 문자 
@@ -71,11 +71,94 @@
 
       - 보너스 번호는 로또 번호와 중복 될수 없다
 
+### IllegalStateException 발생 케이스
+
+    1. **로또 티켓 중복 구매 시도**
+    - 이미 구매된 상태에서 다시 구매를 시도하면 발생
+  
+
+    2. **티켓 구매 이전에 당첨번호/보너스 등록 시도**
+    - 구매 절차 없이 당첨 번호 또는 보너스 번호를 등록하면 발생
+
+
+    3. **당첨 번호를 두 번 이상 등록 시도**
+    - 당첨 번호는 한 번만 등록 가능
+
+
+    4. **당첨 번호(6개) 등록 전에 보너스 번호 설정 시도**
+    - 보너스는 당첨 6개 등록 후에만 가능
+
+
+    5. **보너스 번호를 두 번 이상 등록 시도**
+    - 보너스 번호는 한 번만 등록 가능
+
+
+    6. **미완료 상태에서 결과 계산 시도**
+    - 당첨 번호 6개 + 보너스 번호 1개가 모두 등록되지 않은 상태에서 `evaluateResults()` 호출
+
+
+
 ## 지켜야 할 사항 
 ## 1. 제공된 Lotto 클래스를 사용하여 구현해야 한다.
 ## 2. Lotto에 numbers 이외의 필드(인스턴스 변수)를 추가할 수 없다.
 ## 3. numbers의 접근 제어자인 private은 변경할 수 없다.
 
+## 설계
+```declarative
+src/
+├─ main
+│  └─ kotlin
+│     └─ lotto
+│        ├─ controller
+│        │  └─ LottoController.kt
+│        ├─ domain
+│        │  ├─ dto
+│        │  │  ├─ LottoMatchResultDto.kt
+│        │  │  ├─ LottoResultDto.kt
+│        │  │  └─ LottoTicketDto.kt
+│        │  ├─ lotto
+│        │  │  ├─ Lotto.kt
+│        │  │  ├─ LottoDraw.kt
+│        │  │  ├─ LottoNumberGenerator.kt
+│        │  │  ├─ LottoRank.kt
+│        │  │  └─ LottoText.kt
+│        │  ├─ numbers
+│        │  │  ├─ BonusNumber.kt
+│        │  │  ├─ Numeric.kt
+│        │  │  ├─ WinnerNumber.kt
+│        │  │  └─ WinnerNumbers.kt
+│        │  ├─ result
+│        │  │  └─ LottoMatchResult.kt
+│        │  └─ exception
+│        │     └─ ErrorMessage.kt
+│        ├─ service
+│        │  └─ LottoService.kt
+│        ├─ utils
+│        │  ├─ NumbersProvider.kt
+│        │  └─ RandomNumberProvider.kt
+│        ├─ view
+│        │  ├─ InputView.kt
+│        │  ├─ OutputView.kt
+│        │  ├─ ReportTemplate.kt
+│        │  └─ UiText.kt
+│        ├─ Price.kt
+|        └─ Application.kt
+└─ test
+   └─ kotlin
+      └─ lotto
+         ├─ domain
+         │  ├─ result
+         │  │  ├─ BonusNumberTest.kt
+         │  │  ├─ LottoMatchingTest.kt
+         │  │  ├─ LottoMatchResultTest.kt
+         │  │  ├─ WinnerNumbersTest.kt
+         │  │  └─ WinnerNumberTest.kt
+         │  └─ PriceTest.kt
+         ├─ service
+         │  └─ LottoServiceStateTest.kt
+         ├─ ApplicationTest.kt
+         └─ LottoTest.kt
 
 
+```
 
