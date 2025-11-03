@@ -9,11 +9,24 @@ fun main() {
     val purchaseAmount = readPurchaseAmount()
     val lottos = generateLottos(purchaseAmount)
 
+    printLottos(lottos)
+
+}
+
+internal fun printLottos(lottos: List<Lotto>) {
+    println("\n${lottos.size}개를 구매했습니다.")
+
+    for (lotto in lottos) {
+        println(formatLottoNumbers(lotto))
+    }
+}
+
+internal fun formatLottoNumbers(lotto: Lotto): String {
+    return lotto.getSortedNumbers().joinToString(", ", "[", "]")
 }
 
 internal fun generateLottos(purchaseAmount: Int): List<Lotto> {
     val lottoCount = purchaseAmount / LOTTO_PRICE_UNIT
-
     val lottos = mutableListOf<Lotto>()
     repeat(lottoCount) {
         lottos.add(createSingleLotto())
