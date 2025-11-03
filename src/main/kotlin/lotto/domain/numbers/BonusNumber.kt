@@ -1,7 +1,6 @@
 package lotto.domain.numbers
 
 import lotto.domain.lotto.LottoText
-import lotto.domain.numbers.Numeric
 import lotto.exception.ErrorMessage
 
 @JvmInline

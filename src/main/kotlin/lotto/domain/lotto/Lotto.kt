@@ -2,7 +2,6 @@ package lotto.domain.lotto
 
 import lotto.domain.dto.LottoMatchResultDto
 import lotto.domain.numbers.BonusNumber
-import lotto.domain.lotto.LottoDraw
 import lotto.domain.numbers.WinnerNumber
 import lotto.exception.ErrorMessage
 
