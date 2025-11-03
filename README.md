@@ -40,6 +40,7 @@
   - `LottoGame`: 게임의 전체 흐름(구입 -> 발행 -> 추첨 -> 통계)을 순차적으로 제어합니다. `View`와 `ViewModel`, `Domain` 객체들을 조율하는 역할을 합니다.
   - `viewmodel.LottoViewModel`: UI(콘솔)에 필요한 데이터와 상태(구입 금액, 발행된 로또 목록, 당첨 결과 등)를 관리하는 상태 홀더입니다.
   - `domain`: 핵심 비즈니스 로직을 포함하는 모델 계층입니다.
+    - `PurchaseAmountValidator`: 구입 금액에 대한 유효성 검증을 담당합니다.
     - `Lotto`, `LottoMachine`, `WinningLotto`, `LottoRank` (Enum), `LottoResult`
   - `view`: 사용자와의 상호작용(입출력)을 담당하는 뷰 계층입니다.
     - `InputView`, `OutputView`
