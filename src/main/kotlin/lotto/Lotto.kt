@@ -1,9 +1,16 @@
 package lotto
 
+import lotto.constants.ErrorMessages
+import lotto.constants.LottoConfig
+
 class Lotto(private val numbers: List<Int>) {
     init {
-        require(numbers.size == 6) { "[ERROR] 로또 번호는 6개여야 합니다." }
+        require(numbers.size == LottoConfig.LOTTO_SIZE) { ErrorMessages.LOTTO_COUNT }
+        require(numbers.distinct().size == LottoConfig.LOTTO_SIZE) { ErrorMessages.LOTTO_DUPLICATE }
+        require(numbers.all { it in LottoConfig.MIN_NUMBER..LottoConfig.MAX_NUMBER }) { ErrorMessages.LOTTO_RANGE }
     }
 
-    // TODO: 추가 기능 구현
+    fun matchCount(other: Lotto): Int = numbers.count { it in other.getNumbers() }
+
+    fun getNumbers(): List<Int> = numbers
 }
