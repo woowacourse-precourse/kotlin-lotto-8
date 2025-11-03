@@ -25,4 +25,6 @@ object ErrorMessages {
     const val ERROR_INVALID_NUMBER_COUNT = "로또 번호는 6개여야 합니다."
     const val ERROR_DUPLICATE_NUMBERS = "로또 번호는 중복될 수 없습니다."
     const val ERROR_INVALID_NUMBER_RANGE = "로또 번호는 1부터 45 사이의 숫자여야 합니다."
+
+    const val ERROR_MATCH_COUNT = "일치 개수가 범위를 벗어났습니다."
 }

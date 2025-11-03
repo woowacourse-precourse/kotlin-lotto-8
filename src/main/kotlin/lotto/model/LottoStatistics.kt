@@ -1,5 +1,7 @@
 package lotto.model
 
+import lotto.util.Constants.LOTTO_PRICE
+import lotto.util.ErrorMessages.ERROR_PURCHASE_MINIMUM
 import kotlin.math.roundToLong
 
 object LottoStatistics {
@@ -20,6 +22,8 @@ object LottoStatistics {
 
     fun calculateReturnRate(totalPrize: Long, purchaseAmount: Int): Double {
         if (purchaseAmount == 0) return 0.0
+
+        check(purchaseAmount > LOTTO_PRICE) { ERROR_PURCHASE_MINIMUM }
 
         val rate = (totalPrize.toDouble() / purchaseAmount.toDouble()) * 100.0
         return (rate * 10.0).roundToLong() / 10.0

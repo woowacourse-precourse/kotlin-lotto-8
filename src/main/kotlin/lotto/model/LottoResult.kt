@@ -1,5 +1,9 @@
 package lotto.model
 
+import lotto.util.Constants.MAX_MATCH_COUNT
+import lotto.util.Constants.MIN_MATCH_COUNT
+import lotto.util.ErrorMessages.ERROR_MATCH_COUNT
+
 enum class LottoResult(
     val prize: Long,
     val matchCount: Int,
@@ -40,6 +44,8 @@ enum class LottoResult(
 
     companion object {
         fun of(matchCount: Int, hasBonus: Boolean): LottoResult {
+            check(matchCount in MIN_MATCH_COUNT..MAX_MATCH_COUNT) { ERROR_MATCH_COUNT }
+
             if (matchCount == 5 && hasBonus) return SECOND
 
             return entries.find { it.matchCount == matchCount && !it.requiresBonus } ?: MISS
