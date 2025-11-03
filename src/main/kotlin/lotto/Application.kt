@@ -11,6 +11,43 @@ fun main() {
 
     printLottos(lottos)
 
+    val winningLotto = readWinningNumbers()
+}
+
+private fun readWinningNumbers(): Lotto {
+    println("\n당첨 번호를 입력해 주세요.")
+    while (true) {
+        try {
+            val input = Console.readLine()
+            val winningNumbers = validateWinningNumbers(input)
+            return Lotto(winningNumbers)
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }
+    }
+}
+
+internal fun validateWinningNumbers(input: String?): List<Int> {
+    require(!input.isNullOrBlank()) { "[ERROR] 당첨 번호는 비어있을 수 없습니다." }
+
+    val numbers = input.split(",").map { parseNumber(it) }
+
+    require(numbers.size == 6) { "[ERROR] 당첨 번호는 6개여야 합니다." }
+
+    require(numbers.toSet().size == numbers.size) { "[ERROR] 당첨 번호는 중복될 수 없습니다." }
+
+    for (number in numbers) {
+        require(number in 1..45) {
+            "[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다."
+        }
+    }
+
+    return numbers
+}
+
+private fun parseNumber(s: String): Int {
+    return s.trim().toIntOrNull()
+        ?: throw IllegalArgumentException("[ERROR] 당첨 번호는 숫자여야 합니다.")
 }
 
 internal fun printLottos(lottos: List<Lotto>) {
